@@ -22,8 +22,8 @@ export default function Home() {
       <LastYear />
       <div className="h-32"></div>
       <Tracks />
-      <div className="h-32"></div>
-      <Timeline />
+      {/*<div className="h-32"></div>
+      <Timeline />*/}
       <div className="h-32"></div>
       <Sponsor />
       <div className="h-32"></div>

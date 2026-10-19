@@ -22,7 +22,7 @@ export default function Tracks() {
       >
         Tracks
       </div>
-      <div
+      {/*<div
         className={cn(
           "grid gap-4 w-[80vw] justify-evenly text-center",
           switchToSingleColumn ? "grid-cols-1" : "grid-cols-2",
@@ -171,7 +171,8 @@ export default function Tracks() {
             <div className="text-md">{track.description}</div>
           </Card>
         ))}
-      </div>
+        </div>*/}
+      Coming Soon
     </div>
   );
 }

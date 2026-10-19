@@ -22,7 +22,7 @@ export default function Footer() {
           <Link href={SOCIALS.mail}><Mail /></Link>
           <Link href={SOCIALS.instagram}><Instagram /></Link>
           <Link href={SOCIALS.linkedin}><Linkedin /></Link>
-          <Link href={SOCIALS.whatsapp}><MessageCircle /></Link>
+          {/*<Link href={SOCIALS.whatsapp}><MessageCircle /></Link>*/}
           <Link href={SOCIALS.discord}><Image src="/discord.svg" alt="Discord" width={25} height={25} /></Link>
         </div>
         <div className="flex font-[Nippo-Variable]">

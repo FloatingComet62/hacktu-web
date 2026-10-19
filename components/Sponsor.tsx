@@ -34,7 +34,7 @@ export default function Sponsor() {
           verySmall ? "p-2" : "p-8",
         )}
       >
-        <div className="flex flex-col gap-4">
+        {/*<div className="flex flex-col gap-4">
           {Object.entries(SPONSORS).map(([title, sponsors], i) => (
             <Card
               className={cn(
@@ -98,7 +98,8 @@ export default function Sponsor() {
               Sponsor Packet
             </Button>
           </Link>
-        </div>
+          </div>*/}
+        Coming Soon
       </div>
     </div>
   );

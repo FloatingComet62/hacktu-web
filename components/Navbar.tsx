@@ -30,7 +30,7 @@ export default function Navbar({ items }: {
         });
     });
   }, [])
-  const hideBanner = useWidthCutoff(1000);
+  const hideBanner = true;//useWidthCutoff(1000);
   const hideCCSLogo = useWidthCutoff(500);
   const verySmall = useWidthCutoff(484);
   return (

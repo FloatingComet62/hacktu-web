@@ -1,14 +1,14 @@
-export const HACKATHON_VERSION = 7;
+export const HACKATHON_VERSION = 8;
 export const SUBMISSION_PORTAL_LINK = "https://submit.ccstiet.com";
-export const HACKATHON_DATE_FMT = "February 7th & 8th";
-export const HACKATHON_DATE_NO_TIME = "2026-02-07";
-export const HACKATHON_DATE = "2026-02-07T05:30:00Z";
-export const HACKATHON_END_DATE = "2026-02-08";
+export const HACKATHON_DATE_FMT = "February 6th & 7th";
+export const HACKATHON_DATE_NO_TIME = "2027-02-06";
+export const HACKATHON_DATE = "2027-02-06T05:30:00Z";
+export const HACKATHON_END_DATE = "2027-02-07";
 export const REGISTERATION_DEADLINE_INCLUSIVE_DAY = "2026-01-24";
 export const REGISTERATION_DEADLINE = "2026-01-24T18:30:00Z";
 export const REGISTERATION_DEADLINE_FMT = "January 24 2026"
 export const NAVBAR = [
-  n("Register", "https://bit.ly/hacktu7"),
+  //n("Register", "https://bit.ly/hacktu7"),
   n("Sponsors", "#sponsor"),
   n("FAQs", "#faq"),
   n("Contact", "#footer"),
@@ -90,7 +90,7 @@ export const SOCIALS = {
   mail: "mailto:ccs@thapar.edu",
   instagram: "https://www.instagram.com/ccs_tiet/",
   linkedin: "https://www.linkedin.com/company/ccs-tiet/posts/_feedView=all",
-  whatsapp: "https://chat.whatsapp.com/D4SQJXJDdPr7KD2tcPUAZx",
+  //whatsapp: "https://chat.whatsapp.com/D4SQJXJDdPr7KD2tcPUAZx",
   discord: "http://url.ccstiet.com/discord",
 } as const;
 export const NORMAL_SPONSOR = "Normal Sponsor";
