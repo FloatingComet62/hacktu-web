@@ -49,10 +49,10 @@ export default function Hero() {
         ) : (
         <>
           <ApplyWithDevfolio />
-          <div className="flex flex-col text-center">
+          {/*<div className="flex flex-col text-center">
             <div className="text-3xl">Registeration Deadline</div>
             <Countdown {...countdown} />
-          </div>
+            </div>*/}
         </>
         )}
       </div>

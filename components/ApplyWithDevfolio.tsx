@@ -21,16 +21,16 @@ export default function ApplyWithDevfolio() {
       />
       <div 
         className="apply-button"
-        data-hackathon-slug="hacktu7" 
+        data-hackathon-slug="hacktu-8" 
         data-button-theme="light"
         style={{
           height: "44px",
           width: "312px"
         }}></div>
-      <div className="font-[Nippo-Variable]">then</div>
+      {/*<div className="font-[Nippo-Variable]">then</div>
       <Button onClick={() => open(SUBMISSION_PORTAL_LINK)} className="font-[Nippo-Variable]">
         Submit your idea
-      </Button>
+	</Button>*/}
     </div>
   )
 }

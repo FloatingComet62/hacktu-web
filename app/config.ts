@@ -4,9 +4,9 @@ export const HACKATHON_DATE_FMT = "February 6th & 7th";
 export const HACKATHON_DATE_NO_TIME = "2027-02-06";
 export const HACKATHON_DATE = "2027-02-06T05:30:00Z";
 export const HACKATHON_END_DATE = "2027-02-07";
-export const REGISTERATION_DEADLINE_INCLUSIVE_DAY = "2026-01-24";
-export const REGISTERATION_DEADLINE = "2026-01-24T18:30:00Z";
-export const REGISTERATION_DEADLINE_FMT = "January 24 2026"
+export const REGISTERATION_DEADLINE_INCLUSIVE_DAY = "2027-01-24";
+export const REGISTERATION_DEADLINE = "2027-01-24T18:30:00Z";
+export const REGISTERATION_DEADLINE_FMT = "January 24 2027"
 export const NAVBAR = [
   //n("Register", "https://bit.ly/hacktu7"),
   n("Sponsors", "#sponsor"),
