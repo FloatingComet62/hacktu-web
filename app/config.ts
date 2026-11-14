@@ -99,13 +99,13 @@ export const SPONSORS = {
   /*"Hackathon Sponsor": [
     s("/sponsors/MLH.png", "https://mlh.io/", "Major League Hacking"),
   ],
-  "Platform Partner": [
-    s("/sponsors/devfolio.svg", "https://devfolio.co/", "Devfolio"),
-  ],
   "Power Sponsor": [
     s("/sponsors/github.png", "https://github.com", "Github"),
     s("/sponsors/dilathon.png", "http://dilaton.ai/", "Dilathon"),
     ],*/
+  "Platform Partner": [
+    s("/sponsors/devfolio.png", "https://devfolio.co/", "Devfolio"),
+  ],
   "Associate Sponsor": [
     s("/sponsors/codecrafters.svg", "https://codecrafters.io", "Code Crafters"),
   ],
