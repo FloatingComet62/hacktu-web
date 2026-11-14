@@ -6,7 +6,8 @@ export const HACKATHON_DATE = "2027-02-06T05:30:00Z";
 export const HACKATHON_END_DATE = "2027-02-07";
 export const REGISTERATION_DEADLINE_INCLUSIVE_DAY = "2027-01-24";
 export const REGISTERATION_DEADLINE = "2027-01-24T18:30:00Z";
-export const REGISTERATION_DEADLINE_FMT = "January 24 2027"
+export const REGISTERATION_DEADLINE_FMT = "January 24 2027";
+export const CONTACT_DETAILS = "+91 7388878724 +91 7821800212 support@ccstiet.com";
 export const NAVBAR = [
   //n("Register", "https://bit.ly/hacktu7"),
   n("Sponsors", "#sponsor"),
@@ -78,7 +79,7 @@ export const FAQ = [
   f("Can I use a project that was previously bult for a hackathon", "No, you cannot use a project that was previously built. All hackathon projects must be created from scratch during the event's timeline to ensure fairness and creativity. Additionally, all participants must comply with the MLH Code of Conduct to maintain a positive and inclusive environment."),
   f("What if I feel sleepy during the Hackathon?", "We will try our best to have engaging activities at every hour but just incase you lose it all, we'll have you covered with special resting zones. Otherwise feel free to have a quick nap at your desk"),
   f("I got selected!, what do I have to bring?", "Check-in timing is strictly 9:30 AM to 10:45 AM. Bring your valid ID cards (e.g. Aadhar Card, College ID card), it is essential for entering the venue"),
-  f("Curious about something else", "Contact us at: +91 7388878724 +91 7821800212 support@ccstiet.com")
+  f("Curious about something else", `Contact us at: ${CONTACT_DETAILS}`)
 ] as { question: string, answer: string }[]
 export const FOOTER_LINKS = {
   about: "https://www.ccstiet.com/",
@@ -95,7 +96,7 @@ export const SOCIALS = {
 } as const;
 export const NORMAL_SPONSOR = "Normal Sponsor";
 export const SPONSORS = {
-  "Hackathon Sponsor": [
+  /*"Hackathon Sponsor": [
     s("/sponsors/MLH.png", "https://mlh.io/", "Major League Hacking"),
   ],
   "Platform Partner": [
@@ -104,12 +105,11 @@ export const SPONSORS = {
   "Power Sponsor": [
     s("/sponsors/github.png", "https://github.com", "Github"),
     s("/sponsors/dilathon.png", "http://dilaton.ai/", "Dilathon"),
-  ],
+    ],*/
   "Associate Sponsor": [
-    s("/sponsors/genesis.webp", "https://instagram.com/zk_genesis/", "Genesis"),
-    s("/sponsors/atovio.jpeg", "https://atovio.in/", "Atovio"),
+    s("/sponsors/codecrafters.svg", "https://codecrafters.io", "Code Crafters"),
   ],
-  [NORMAL_SPONSOR]: [
+  /*[NORMAL_SPONSOR]: [
     s("/sponsors/ETHIndia.svg", "https://ethindia-villa.devfolio.co/overview", "ETHIndia"),
     s("/sponsors/spec.png", "https://spec.nith.ac.in/", "SPEC-NITH"),
     s("/sponsors/navan.png", "https://navan.ai/", "Navan"),
@@ -117,7 +117,7 @@ export const SPONSORS = {
     s("/sponsors/thinkcell.png", "https://www.think-cell.com/en/essentials", "Think-Cell"),
     s("/sponsors/xyz.svg", "https://gen.xyz/", "XYZ"),
     s("/sponsors/interviewbuddy.svg", "https://interviewbuddy.net/", "Interview Buddy"),
-  ]
+    ]*/
 } as { [key: string]: Sponsor[] };
 export const SPONSOR_PACKET = "https://drive.google.com/file/d/1yw9vDo41PjE309vj6tjFnPKELxVcyM_o/view?usp=sharing";
 

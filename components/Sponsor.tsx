@@ -14,10 +14,12 @@ import { cn } from "@/lib/utils";
 import { Card } from "./ui/card";
 
 const SHADOWCOLOR = ["red", "yellow", "green", "blue", "purple"];
+
 export default function Sponsor() {
   const verySmall = useWidthCutoff(484);
   const twoColumns = useWidthCutoff(632);
   const aBitSmall = useWidthCutoff(1000);
+
   return (
     <div id="sponsor" className="flex flex-col items-center">
       <div
@@ -26,45 +28,53 @@ export default function Sponsor() {
           verySmall ? "text-6xl" : "text-8xl",
         )}
       >
-        Sponsor
+        Sponsors
       </div>
+
       <div
         className={cn(
           "flex flex-col w-[100vw] gap-15 justify-evenly items-center text-center",
           verySmall ? "p-2" : "p-8",
         )}
       >
-        {/*<div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4">
           {Object.entries(SPONSORS).map(([title, sponsors], i) => (
             <Card
+              key={title}
               className={cn(
                 "flex flex-col gap-4 p-4 justify-center",
                 aBitSmall ? "w-[90vw]" : "w-[50vw]",
               )}
             >
-              {title != NORMAL_SPONSOR && (
-                <div className="text-4xl font-[Nippo-Variable]">{title}</div>
+              {title !== NORMAL_SPONSOR && (
+                <div className="text-4xl font-[Nippo-Variable]">
+                  {title}
+                </div>
               )}
-              <div
-                className={cn(
-                  "grid gap-4",
-                  twoColumns ? "grid-cols-1" : "grid-cols-3",
-                )}
-              >
+
+              <div className="flex flex-wrap justify-center gap-4">
                 {sponsors.map(({ image_link, link, name }, j) => (
                   <Card
                     key={`sponsor-${name}`}
                     className={cn(
-                      "flex items-center justify-center p-8",
-                      SHADOWCOLOR[(i + j) % SHADOWCOLOR.length] + "shadow",
+                      "flex shrink-0 items-center justify-center p-8 min-w-0",
+                      twoColumns
+                        ? "w-full"
+                        : "w-[calc(33.333333%_-_0.666667rem)]",
+                      SHADOWCOLOR[(i + j) % SHADOWCOLOR.length] +
+                        "shadow",
                     )}
                   >
-                    <Link href={link}>
+                    <Link
+                      href={link}
+                      className="flex w-full items-center justify-center"
+                    >
                       <Image
                         src={image_link}
                         width={600}
                         height={400}
                         alt={name}
+                        className="h-auto w-full object-contain"
                       />
                     </Link>
                   </Card>
@@ -73,6 +83,8 @@ export default function Sponsor() {
             </Card>
           ))}
         </div>
+
+        {/*
         <div
           className={cn(
             "flex flex-col gap-4 font-[Nippo-Variable]",
@@ -98,8 +110,8 @@ export default function Sponsor() {
               Sponsor Packet
             </Button>
           </Link>
-          </div>*/}
-        Coming Soon
+        </div>
+        */}
       </div>
     </div>
   );
