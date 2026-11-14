@@ -53,7 +53,7 @@ export default function Sponsor() {
               )}
 
               <div className="flex flex-wrap justify-center gap-4">
-                {sponsors.map(({ image_link, link, name }, j) => (
+                {sponsors.map(({ image_link, link, name, alt }, j) => (
                   <Card
                     key={`sponsor-${name}`}
                     className={cn(
@@ -73,7 +73,7 @@ export default function Sponsor() {
                         src={image_link}
                         width={600}
                         height={400}
-                        alt={name}
+                        alt={alt ?? name}
                         className="h-auto w-full object-contain"
                       />
                     </Link>

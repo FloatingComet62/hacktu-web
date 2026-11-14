@@ -104,7 +104,7 @@ export const SPONSORS = {
     s("/sponsors/dilathon.png", "http://dilaton.ai/", "Dilathon"),
     ],*/
   "Platform Partner": [
-    s("/sponsors/devfolio.png", "https://devfolio.co/", "Devfolio"),
+    s("/sponsors/devfolio.png", "https://devfolio.co/", "Devfolio", "DEVFOLIO LOGO"),
   ],
   "Associate Sponsor": [
     s("/sponsors/codecrafters.svg", "https://codecrafters.io", "Code Crafters"),
@@ -125,6 +125,7 @@ export type Sponsor = {
   image_link: string;
   link: string;
   name: string;
+  alt?: string;
 }
 export type DilathonTrack = {
   name: string;
@@ -145,8 +146,8 @@ export type TimelineItem = {
   end_date: Date;
 };
 
-function s(image_link: string, link: string, name: string) {
-  return { image_link, link, name };
+function s(image_link: string, link: string, name: string, alt?: string) {
+  return { image_link, link, name, alt };
 }
 function f(question: string, answer: string) {
   return { question, answer };
