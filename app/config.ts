@@ -1,15 +1,17 @@
 export const HACKATHON_VERSION = 8;
 export const SUBMISSION_PORTAL_LINK = "https://submit.ccstiet.com";
-export const HACKATHON_DATE_FMT = "February 6th & 7th";
+export const HACKATHON_DATE_FMT = "6–7 February";
 export const HACKATHON_DATE_NO_TIME = "2027-02-06";
 export const HACKATHON_DATE = "2027-02-06T05:30:00Z";
 export const HACKATHON_END_DATE = "2027-02-07";
 export const REGISTERATION_DEADLINE_INCLUSIVE_DAY = "2027-01-24";
 export const REGISTERATION_DEADLINE = "2027-01-24T18:30:00Z";
 export const REGISTERATION_DEADLINE_FMT = "January 24 2027";
+export const YEAR = "2027";
 export const CONTACT_DETAILS = "+91 7388878724 +91 7821800212 support@ccstiet.com";
 export const NAVBAR = [
-  //n("Register", "https://bit.ly/hacktu7"),
+  n("About", "#aboutus"),
+  n("Tracks", "#tracks"),
   n("Sponsors", "#sponsor"),
   n("FAQs", "#faq"),
   n("Contact", "#footer"),
@@ -94,39 +96,19 @@ export const SOCIALS = {
   //whatsapp: "https://chat.whatsapp.com/D4SQJXJDdPr7KD2tcPUAZx",
   discord: "http://url.ccstiet.com/discord",
 } as const;
-export const NORMAL_SPONSOR = "Normal Sponsor";
 export const SPONSORS = {
   "Hackathon Sponsor": [
-    s("/sponsors/MLH.png", "https://mlh.io/", "Major League Hacking"),
+    { link: "https://mlh.io/", name: "Major League Hacking" },
   ],
-  /*"Power Sponsor": [
-    s("/sponsors/github.png", "https://github.com", "Github"),
-    s("/sponsors/dilathon.png", "http://dilaton.ai/", "Dilathon"),
-    ],*/
   "Platform Partner": [
-    s("/sponsors/devfolio.png", "https://devfolio.co/", "Devfolio", "DEVFOLIO LOGO"),
+    { link: "https://devfolio.co/", name: "Devfolio" },
   ],
   "Associate Sponsor": [
-    s("/sponsors/codecrafters.svg", "https://codecrafters.io", "Code Crafters"),
+    { link: "https://codecrafters.io", name: "CodeCrafters" },
   ],
-  /*[NORMAL_SPONSOR]: [
-    s("/sponsors/ETHIndia.svg", "https://ethindia-villa.devfolio.co/overview", "ETHIndia"),
-    s("/sponsors/spec.png", "https://spec.nith.ac.in/", "SPEC-NITH"),
-    s("/sponsors/navan.png", "https://navan.ai/", "Navan"),
-    s("/sponsors/keploy.svg", "https://keploy.io/", "Keploy"),
-    s("/sponsors/thinkcell.png", "https://www.think-cell.com/en/essentials", "Think-Cell"),
-    s("/sponsors/xyz.svg", "https://gen.xyz/", "XYZ"),
-    s("/sponsors/interviewbuddy.svg", "https://interviewbuddy.net/", "Interview Buddy"),
-    ]*/
-} as { [key: string]: Sponsor[] };
+};
 export const SPONSOR_PACKET = "https://drive.google.com/file/d/1yw9vDo41PjE309vj6tjFnPKELxVcyM_o/view?usp=sharing";
 
-export type Sponsor = {
-  image_link: string;
-  link: string;
-  name: string;
-  alt?: string;
-}
 export type DilathonTrack = {
   name: string;
   problem: string;
@@ -146,9 +128,6 @@ export type TimelineItem = {
   end_date: Date;
 };
 
-function s(image_link: string, link: string, name: string, alt?: string) {
-  return { image_link, link, name, alt };
-}
 function f(question: string, answer: string) {
   return { question, answer };
 }

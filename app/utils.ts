@@ -1,60 +1,41 @@
-"use client"
+"use client";
 
 import { useEffect, useState } from "react";
 
 export function useCountdown(endTime: string) {
-  const [days, setDays] = useState(0);
-  const [hours, setHours] = useState(0);
-  const [minutes, setMinutes] = useState(0);
-  const [seconds, setSeconds] = useState(0);
-  const [milliseconds, setMilliseconds] = useState(0);
-  const [isPassed, setIsPassed] = useState(false);
+  const [remaining, setRemaining] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+    isPassed: false,
+    now: 0,
+  });
+
   useEffect(() => {
-    setInterval(() => {
-      const time = getRemainingTime(endTime);
-      setDays(time.days);
-      setHours(time.hours);
-      setMinutes(time.minutes);
-      setSeconds(time.seconds);
-      setMilliseconds(time.milliseconds);
-      setIsPassed(time.isPast);
-    }, 10)
-  }, []);
+    const end = Date.parse(endTime);
+    const update = () => {
+      const now = Date.now();
+      const difference = end - now;
+      const totalSeconds = Math.max(0, Math.ceil(difference / 1000));
 
-  return { days, hours, minutes, seconds, milliseconds, isPassed };
-}
+      setRemaining({
+        days: Math.floor(totalSeconds / 86400),
+        hours: Math.floor(totalSeconds / 3600) % 24,
+        minutes: Math.floor(totalSeconds / 60) % 60,
+        seconds: totalSeconds % 60,
+        isPassed: difference <= 0,
+        now,
+      });
+    };
 
-export function getRemainingTime(endDateStr: string) {
-  const now = new Date();
-  const end = new Date(endDateStr);
+    const firstUpdate = window.setTimeout(update, 0);
+    const interval = window.setInterval(update, 1000);
+    return () => {
+      window.clearTimeout(firstUpdate);
+      window.clearInterval(interval);
+    };
+  }, [endTime]);
 
-  const diffMs = end.getTime() - now.getTime();
-  const isPast = diffMs < 0;
-
-  const absMs = Math.abs(diffMs);
-
-  let milliseconds = absMs % 1000;
-  let totalSeconds = Math.floor(absMs / 1000);
-
-  let seconds = totalSeconds % 60;
-  let totalMinutes = Math.floor(totalSeconds / 60);
-
-  let minutes = totalMinutes % 60;
-  let totalHours = Math.floor(totalMinutes / 60);
-
-  let hours = totalHours % 24;
-  let days = Math.floor(totalHours / 24);
-
-  return { days, hours, minutes, seconds, milliseconds, isPast };
-}
-
-export function leftPad(
-  original: string,
-  new_length: number,
-  padder: string
-) {
-  let output = original;
-  for (let _ = 0; _ < new_length - original.length; _++)
-    output = padder + output;
-  return output;
+  return remaining;
 }

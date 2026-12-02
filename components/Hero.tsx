@@ -1,62 +1,105 @@
-"use client";
+import {
+  HACKATHON_DATE_FMT,
+  HACKATHON_DATE_NO_TIME,
+  HACKATHON_VERSION,
+} from "@/app/config";
+import HeroRegistration from "./HeroRegistration";
 
-import Countdown from "../components/Countdown";
-import ApplyWithDevfolio from "@/components/ApplyWithDevfolio";
-import { useCountdown } from "@/app/utils";
-import { HACKATHON_DATE, HACKATHON_DATE_FMT, HACKATHON_END_DATE, HACKATHON_VERSION, REGISTERATION_DEADLINE } from "@/app/config";
-import Image from "next/image";
-import { useWidthCutoff } from "@/hooks/use-mobile";
-import { cn } from "@/lib/utils";
+const glyphs: Record<string, string[]> = {
+  H: ["##..##", "##..##", "##..##", "######", "##..##", "##..##", "##..##"],
+  A: ["..##..", ".####.", "##..##", "##..##", "######", "##..##", "##..##"],
+  C: [".####.", "######", "##....", "##....", "##....", "######", ".####."],
+  K: ["##..##", "##.##.", "####..", "###...", "####..", "##.##.", "##..##"],
+  T: ["######", "######", "..##..", "..##..", "..##..", "..##..", "..##.."],
+  U: ["##..##", "##..##", "##..##", "##..##", "##..##", "######", ".####."],
+  "8": [".####.", "##..##", "##..##", ".####.", "##..##", "##..##", ".####."],
+  ".": ["..", "..", "..", "..", "..", "##", "##"],
+  "0": [".####.", "##..##", "##..##", "##..##", "##..##", "##..##", ".####."],
+};
 
-export default function Hero() {
-  const { isPassed, ...countdown } = useCountdown(REGISTERATION_DEADLINE);
-  const { isPassed: startPassed, ...startCountDown} = useCountdown(HACKATHON_DATE);
-  const isHackathonOver = (new Date(HACKATHON_END_DATE).getTime() - new Date().getTime()) < 0;
-  const hideImage = useWidthCutoff(1500);
-  const showMLHOfficialTag = useWidthCutoff(1001);
-  const verySmall = useWidthCutoff(484);
+const tilePaths = [
+  { side: "left", symbols: ["▦", "⌖", "⌘", "</>", "✦", "↗"] },
+  { side: "right", symbols: ["✧", "≋", "⌁", "▤", "◇", "⌗"] },
+];
+
+function PixelWordmark({ title }: { title: string }) {
   return (
-    <div className="w-[100vw] h-[100vh] flex items-center justify-between">
-      {hideImage || (
-        <Image src="/earth_graphic.webp" alt="Hero image" width={800} height={600} />
-      )}
-      <div className={cn("flex flex-col items-center gap-8", hideImage ? "w-screen justify-between mt-[25vh]" : "mr-[10vw]")}>
-        <div className="flex flex-col text-center gap-4">
-          <div>
-            <div className={cn("font-black font-[Nippo-Variable]", verySmall ? "text-6xl" : "text-9xl")}>HackTU {HACKATHON_VERSION}.0</div>
-            { showMLHOfficialTag && <div className="text-md font-normal font-[Nippo-Variable]">MLH Official Hackathon</div> }
-          </div>
-          <div className="text-2xl font-medium font-[Nippo-Variable]">{HACKATHON_DATE_FMT}</div>
-        </div>
-        {isPassed ? (
-          startPassed ? (
-            isHackathonOver ? (
-              <div className="flex flex-col text-center">
-                <div className="text-5xl">Thank you for a wonderful event!</div>
-              </div>
-            ) : (
-              <div className="flex flex-col text-center">
-                <div className="text-5xl">Hackathon is Live!</div>
-              </div>
-            )
+    <h1 id="hero-title" className="hero-title">
+      <span className="sr-only">{title}</span>
+      <span className="pixel-wordmark" aria-hidden="true">
+        {Array.from(title.toUpperCase(), (character, index) => {
+          const rows = glyphs[character];
+          return rows ? (
+            <span
+              key={index}
+              className="pixel-glyph"
+              style={{ gridTemplateColumns: `repeat(${rows[0].length}, var(--pixel))` }}
+            >
+              {rows.flatMap((row, y) =>
+                Array.from(row, (pixel, x) =>
+                  pixel === "#" ? (
+                    <span
+                      key={`${x}-${y}`}
+                      className="glyph-pixel"
+                      data-top={rows[y - 1]?.[x] !== "#"}
+                      data-left={row[x - 1] !== "#"}
+                      style={{ gridColumn: x + 1, gridRow: y + 1 }}
+                    />
+                  ) : null,
+                ),
+              )}
+            </span>
           ) : (
-          <div className="flex flex-col text-center">
-            <div className="text-md">Registeration Over</div>
-            <div className="text-3xl">Hackathon Starts In</div>
-            <Countdown {...startCountDown} />
-          </div>
-          )
-        ) : (
-        <>
-          <ApplyWithDevfolio />
-          {/*<div className="flex flex-col text-center">
-            <div className="text-3xl">Registeration Deadline</div>
-            <Countdown {...countdown} />
-            </div>*/}
-        </>
-        )}
-      </div>
-    </div>
-  )
+            <span key={index} className="pixel-space">{character}</span>
+          );
+        })}
+      </span>
+    </h1>
+  );
 }
 
+export default function Hero() {
+  const year = HACKATHON_DATE_NO_TIME.slice(0, 4);
+
+  return (
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="hero-scene" aria-hidden="true">
+        {tilePaths.map(({ side, symbols }) => (
+          <div key={side} className={`tile-path tile-path--${side}`}>
+            {symbols.map((symbol) => (
+              <span className="scene-tile" key={symbol}><span>{symbol}</span></span>
+            ))}
+          </div>
+        ))}
+        <span className="pixel-cloud pixel-cloud--left" />
+        <span className="pixel-cloud pixel-cloud--right" />
+        <span className="pixel-spark pixel-spark--one" />
+        <span className="pixel-spark pixel-spark--two" />
+        <span className="pixel-spark pixel-spark--three" />
+        <div className="scene-terrain">
+          <span className="pixel-hill pixel-hill--left" />
+          <span className="pixel-hill pixel-hill--right" />
+        </div>
+      </div>
+
+      <div className="hero-content">
+        <p className="hero-organizer">
+          Creative Computing Society presents
+        </p>
+        <PixelWordmark title={`HackTU ${HACKATHON_VERSION}.0`} />
+        <div className="date-ticket">
+          <div className="date-ticket-face">
+            <span aria-hidden="true">◆</span>
+            <time dateTime={HACKATHON_DATE_NO_TIME}>{HACKATHON_DATE_FMT}, {year}</time>
+            <span aria-hidden="true">◆</span>
+          </div>
+        </div>
+        <div className="hero-details">
+          <p className="hero-location">Thapar Institute of Engineering and Technology, Patiala</p>
+          <p className="hero-affiliation">MLH Official Hackathon</p>
+        </div>
+        <HeroRegistration />
+      </div>
+    </section>
+  );
+}

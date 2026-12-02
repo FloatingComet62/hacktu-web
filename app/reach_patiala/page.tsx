@@ -1,104 +1,48 @@
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import Link from "next/link";
-
-export default function Home() {
+export default function ReachPatialaPage() {
   return (
-    <div className="flex flex-col items-center bg-[linear-gradient(to_right,#80808033_1px,transparent_1px),linear-gradient(to_bottom,#80808033_1px,transparent_1px)] bg-[size:70px_70px]">
-      <div className="w-[99vw] flex flex-col gap-2 justify-center p-2">
-<Link href="/" className="self-center">
-  <Button className="w-[90vw] text-lg font-[Nippo-Variable]">Go back</Button>
-</Link>
-<div className="text-md text-center">Numbers might slightly vary depending upon the time and date</div>
-<Card className="p-2">
-<div className="text-2xl font-bold">By Train</div>
-<div className="text-lg">
-The nearest railway station is Patiala Junction
-From Major Railway Stations:
-<ul className="pl-8" style={{
-  listStyleType: 'initial'
-}}>
-<li>
-  Ambala Junction has the best connectivity to Patiala. If not Patiala, then
-  reaching Ambala Railway Station would be the most convenient route. To Thapar,
-</li>
-<li>
-  Rajpura Junction is closer to Patiala (30Kms) but has limited trains. A cab can
-  be booked from Rajpura to Thapar for ₹700-1000, journey duration is 45mins
-</li>
-<li>
-  If coming from New Delhi: Board any train heading towards Patiala or nearby
-  stations like Ambala. Travel time is approximately 5 hours.
-</li>
-<li>
-From Chandigarh Railway Station: Take a direct or connecting train to Patiala
-Junction (around 2 hours).
-</li>
-</ul>
-From Patiala Junction to Thapar:
-Take an auto/rickshaw (₹50-100). The campus is just 5.7 km away from the railway
-station.
-</div>
-</Card>
-<Card className="p-2">
-<div className="text-2xl font-bold">By Road</div>
-Patiala is connected by road with major cities like Delhi, Chandigarh, and Amritsar.
-Frequent buses (Punjab Roadways and private operators) connect Patiala with major cities in
-North India. Below are the details for convenient travel to Patiala:
-<ul className="pl-8" style={{
-  listStyleType: 'initial'
-}}>
-  <li>
-<div className="text-xl">From Ambala (70 km):</div>
-Multiple buses are available throughout the day, starting as early as 5:00 AM.
-The fare is approximately ₹80 per person, and the travel time is around 2 hours.
-Alternatively, you can book a cab from Ambala to Patiala, costing around
-₹1100-₹1500, which takes about 1.5 hours.
-  </li>
-  <li>
-<div className="text-xl">From Chandigarh (70 km):</div>
-Buses to Patiala depart from ISBT Sector 43 at regular intervals.
-The travel time is approximately 2 hours, and the fare ranges from ₹120-₹150
-per person, depending on the type of bus (ordinary or AC Volvo).
-For a more private and comfortable option, cabs are readily available and cost
-around ₹1000 - ₹1400, taking about 1.5 hours to reach Patiala.
-  </li>
-  <li>
-<div className="text-xl">From Delhi (250 km):</div>
-Direct buses to Patiala are available from ISBT Kashmere Gate, starting as early
-as 5:30 AM, with departures at regular intervals.
-The fare for ordinary buses is approximately ₹340-₹450 per person, while AC
-Volvo buses charge around ₹720 per person. The journey takes around 6
-hours, depending on traffic.
-Cabs can also be booked from Delhi to Patiala for a more direct option, with
-costs ranging from ₹3000 - ₹4000. The drive takes approximately 4.5-5 hours via
-NH44 and NH7.
-Get down at Patiala Bus Stand, around 11 km from the Thapar campus. From there, take a
-local autorickshaw (₹50 per person in sharing or ₹200 if traveling alone) (cost can increase if
-you pre-book an auto or after mid-night)
-  </li>
-</ul>
-</Card>
-<Card className="p-2">
-<div className="text-2xl font-bold">By Air</div>
-The nearest airport to the venue is Chandigarh International Airport.
-<ul className="pl-8" style={{
-  listStyleType: 'initial'
-}}>
-<li>
-Take a prepaid taxi or book a private cab to Patiala. The distance is about 70
-km, and it will take approximately 1.5 hours to reach Thapar Institute.
-</li>
-<li>
-Follow the instructions under "By Train" if you prefer traveling via train from
-Chandigarh to Patiala.
-</li>
-<li>
-Follow the instructions under "By Road" if you want to travel via road.
-</li>
-</ul>
-</Card>
+    <main className="travel-page">
+      <header className="travel-header">
+        <div className="page-width">
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Devfolio's SDK needs a fresh document to initialize. */}
+          <a className="arcade-button arcade-button--small" href="/">
+            <span aria-hidden="true">←</span> Back to HackTU
+          </a>
+          <h1 className="section-title">Getting to Patiala</h1>
+          <p>Thapar Institute of Engineering and Technology, Patiala</p>
+        </div>
+      </header>
+
+      <div className="page-width site-section travel-guide">
+        <p>Fares and travel times are approximate and may vary by date and time.</p>
+
+        <section className="travel-card" aria-labelledby="travel-train">
+          <h2 id="travel-train">By train</h2>
+          <p>The nearest railway station is Patiala Junction. The campus is 5.7 km from the station, and an autorickshaw costs about ₹50–100.</p>
+          <h3>From major railway stations</h3>
+          <ul>
+            <li><strong>Ambala Junction.</strong> Ambala offers the best connectivity if you cannot get a train directly to Patiala.</li>
+            <li><strong>Rajpura Junction.</strong> Rajpura is closer to campus (30 km), with fewer train options. A cab costs about ₹700–1,000 and takes 45 minutes.</li>
+            <li><strong>New Delhi.</strong> Board a train to Patiala or to a nearby station such as Ambala. The journey takes approximately five hours.</li>
+            <li><strong>Chandigarh.</strong> Take a direct or connecting train to Patiala Junction. The journey takes around two hours.</li>
+          </ul>
+        </section>
+
+        <section className="travel-card" aria-labelledby="travel-road">
+          <h2 id="travel-road">By road</h2>
+          <p>Punjab Roadways and private operators run buses to Patiala from cities across North India, including Delhi, Chandigarh, and Amritsar.</p>
+          <ul>
+            <li><strong>Ambala (70 km).</strong> Buses start around 5:00 a.m. and cost approximately ₹80 for the two-hour trip. A cab costs about ₹1,100–1,500 and takes roughly 1.5 hours.</li>
+            <li><strong>Chandigarh (70 km).</strong> Buses depart from ISBT Sector 43. The trip takes approximately two hours and costs ₹120–150, depending on the bus. A cab costs about ₹1,000–1,400 and takes around 1.5 hours.</li>
+            <li><strong>Delhi (250 km).</strong> Direct buses depart from ISBT Kashmere Gate starting around 5:30 a.m. Ordinary buses cost ₹340–450 and AC Volvo buses cost around ₹720. The trip takes about six hours. A cab via NH44 and NH7 costs ₹3,000–4,000 and takes around 4.5–5 hours.</li>
+          </ul>
+          <p>From Patiala Bus Stand, the campus is around 11 km away. A shared autorickshaw costs about ₹50 per person, or around ₹200 if you are traveling alone. Fares can increase for bookings made in advance or after midnight.</p>
+        </section>
+
+        <section className="travel-card" aria-labelledby="travel-air">
+          <h2 id="travel-air">By air</h2>
+          <p>Chandigarh International Airport is the closest airport, about 70 km from the venue. A prepaid taxi or private cab takes approximately 1.5 hours. You can also continue to Patiala by train or bus from Chandigarh.</p>
+        </section>
       </div>
-    </div>
-  )
+    </main>
+  );
 }

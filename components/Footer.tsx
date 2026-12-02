@@ -1,35 +1,30 @@
-"use client";
-
-import { FOOTER_LINKS, HACKATHON_DATE, HACKATHON_VERSION, SOCIALS } from "@/app/config"
-import Link from "next/link";
-import { Instagram, Linkedin, Mail, MessageCircle } from "lucide-react";
-import Image from "next/image";
-import { useWidthCutoff } from "@/hooks/use-mobile";
-import { cn } from "@/lib/utils";
+import { FOOTER_LINKS, HACKATHON_DATE_NO_TIME, HACKATHON_VERSION, SOCIALS } from "@/app/config";
 
 export default function Footer() {
-  const smallerFont = useWidthCutoff(737);
   return (
-    <footer id="footer" className={cn("bg-main flex items-center justify-center pt-16 pb-16", smallerFont ? "text-[3vw]" : "text-2xl")}>
-      <div className={cn("flex flex-col gap-4 w-screen items-center")}>
-        <div className={cn("flex gap-4 font-[Nippo-Variable]", smallerFont ? "flex-col text-center" : "")}>
-          <Link href={FOOTER_LINKS.about}>About CCS</Link>
-          <Link href={FOOTER_LINKS.privacy}>Privacy Policy</Link>
-          <Link href={FOOTER_LINKS.codeofcontact}>Code of Contact</Link>
-          <Link href={FOOTER_LINKS.termsandconditions}>Terms & Conditions</Link>
+    <footer id="footer" className="site-footer">
+      <div className="page-width">
+        <div className="footer-layout">
+          <div>
+            <h2>HackTU {HACKATHON_VERSION}.0</h2>
+            <a href={FOOTER_LINKS.about}>Creative Computing Society</a>
+          </div>
+          <nav aria-label="Contact and social media">
+            <a href={SOCIALS.mail}>Email</a>
+            <a href={SOCIALS.instagram}>Instagram</a>
+            <a href={SOCIALS.linkedin}>LinkedIn</a>
+            <a href={SOCIALS.discord}>Discord</a>
+          </nav>
         </div>
-        <div className="flex gap-4">
-          <Link href={SOCIALS.mail}><Mail /></Link>
-          <Link href={SOCIALS.instagram}><Instagram /></Link>
-          <Link href={SOCIALS.linkedin}><Linkedin /></Link>
-          {/*<Link href={SOCIALS.whatsapp}><MessageCircle /></Link>*/}
-          <Link href={SOCIALS.discord}><Image src="/discord.svg" alt="Discord" width={25} height={25} /></Link>
-        </div>
-        <div className="flex font-[Nippo-Variable]">
-©HackTU {HACKATHON_VERSION}.0 {new Date(HACKATHON_DATE).getFullYear()} ALL RIGHTS RESERVED | Designed With ❤️ by CCS
+        <div className="footer-meta">
+          <p>© {HACKATHON_DATE_NO_TIME.slice(0, 4)} HackTU. All rights reserved.</p>
+          <nav aria-label="Policies">
+            <a href={FOOTER_LINKS.privacy}>Privacy Policy</a>
+            <a href={FOOTER_LINKS.codeofcontact}>Code of Conduct</a>
+            <a href={FOOTER_LINKS.termsandconditions}>Terms &amp; Conditions</a>
+          </nav>
         </div>
       </div>
     </footer>
-  )
+  );
 }
-
