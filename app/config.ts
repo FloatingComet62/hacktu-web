@@ -96,10 +96,10 @@ export const SOCIALS = {
 } as const;
 export const NORMAL_SPONSOR = "Normal Sponsor";
 export const SPONSORS = {
-  /*"Hackathon Sponsor": [
+  "Hackathon Sponsor": [
     s("/sponsors/MLH.png", "https://mlh.io/", "Major League Hacking"),
   ],
-  "Power Sponsor": [
+  /*"Power Sponsor": [
     s("/sponsors/github.png", "https://github.com", "Github"),
     s("/sponsors/dilathon.png", "http://dilaton.ai/", "Dilathon"),
     ],*/
