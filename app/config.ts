@@ -96,15 +96,25 @@ export const SOCIALS = {
   //whatsapp: "https://chat.whatsapp.com/D4SQJXJDdPr7KD2tcPUAZx",
   discord: "http://url.ccstiet.com/discord",
 } as const;
-export const SPONSORS = {
+type Sponsor = {
+  link: string;
+  name: string;
+  logo: string;
+  width: number;
+  height: number;
+  alt?: string;
+  symbolOnly?: boolean;
+};
+
+export const SPONSORS: Record<string, Sponsor[]> = {
   "Hackathon Sponsor": [
-    { link: "https://mlh.io/", name: "Major League Hacking" },
+    { link: "https://mlh.io/", name: "Major League Hacking", logo: "/sponsors/mlh.svg", width: 311, height: 131 },
   ],
   "Platform Partner": [
-    { link: "https://devfolio.co/", name: "Devfolio" },
+    { link: "https://devfolio.co/", name: "Devfolio", logo: "/sponsors/devfolio.png", width: 616, height: 128, alt: "DEVFOLIO LOGO" },
   ],
   "Associate Sponsor": [
-    { link: "https://codecrafters.io", name: "CodeCrafters" },
+    { link: "https://codecrafters.io", name: "CodeCrafters", logo: "/sponsors/codecrafters.svg", width: 27, height: 19, symbolOnly: true },
   ],
 };
 export const SPONSOR_PACKET = "https://drive.google.com/file/d/1yw9vDo41PjE309vj6tjFnPKELxVcyM_o/view?usp=sharing";

@@ -9,7 +9,13 @@ export default function Navbar({ items }: {
     <header className="site-header">
       <div className="site-header-inner page-width">
         <Link className="site-brand" href="/" aria-label="HackTU home">
-          <span className="site-brand-mark" aria-hidden="true">{"</>"}</span>
+          <Image
+            className="site-brand-logo"
+            src="/ccs_logo_white.png"
+            alt="Creative Computing Society"
+            width={40}
+            height={40}
+          />
           <span>HackTU</span>
         </Link>
         <nav className="site-nav" aria-label="Main navigation">

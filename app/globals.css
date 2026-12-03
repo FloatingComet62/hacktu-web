@@ -320,15 +320,12 @@
     letter-spacing: -.07em;
 }
 
-.site-brand-mark {
-    display: grid;
-    width: 2.2rem;
-    aspect-ratio: 1;
-    place-items: center;
+.site-brand-logo {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: .25rem;
     background: var(--ink);
-    color: var(--cream);
-    font: 700 .8rem/1 monospace;
-    letter-spacing: -.08em;
 }
 
 .site-nav {
@@ -376,11 +373,18 @@
 }
 
 .hero-organizer {
+    max-width: 100%;
     margin-bottom: clamp(1.85rem, 3.5vw, 3.2rem);
-    font: 700 clamp(.68rem, 1vw, .82rem)/1.5 var(--display-font);
-    letter-spacing: .17em;
+    padding: .65rem clamp(.7rem, 2vw, 1.4rem);
+    background: var(--ink);
+    color: var(--cream);
+    box-shadow: 4px 4px var(--tile-gold);
+    font: 700 clamp(.875rem, 1.65vw, 1.25rem)/1.35 var(--display-font);
+    letter-spacing: .075em;
     text-transform: uppercase;
 }
+
+.hero-organizer span { color: var(--tile-gold); }
 
 .hero-title {
     --pixel: clamp(4px, 1.25vw, 19px);
@@ -763,20 +767,43 @@
 .sponsor-card:nth-child(3n + 2) h3 { background: var(--tile-blue); }
 .sponsor-card:nth-child(3n + 3) h3 { background: var(--tile-green); }
 
-.sponsor-card a {
+.sponsor-link {
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: .5rem;
-    padding: 1rem;
-    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    justify-content: center;
+    gap: .65rem;
+    min-height: 7.5rem;
+    padding: 1.15rem 1.75rem;
+    background: #fff;
+    font-size: clamp(1.05rem, 1.6vw, 1.35rem);
     font-weight: 900;
 }
 
-.sponsor-card a:hover {
+.sponsor-link:hover {
     background: #ffebc6;
-    text-decoration: underline;
-    text-underline-offset: .2em;
+}
+
+.sponsor-logo {
+    width: auto;
+    height: auto;
+    max-width: min(100%, 12rem);
+    max-height: 4rem;
+    object-fit: contain;
+}
+
+.sponsor-logo--symbol {
+    flex: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: .55rem;
+    background: var(--ink);
+}
+
+.sponsor-arrow {
+    position: absolute;
+    top: .45rem;
+    right: .75rem;
 }
 
 .faq-section {

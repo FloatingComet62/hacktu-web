@@ -84,7 +84,7 @@ export default function Hero() {
 
       <div className="hero-content">
         <p className="hero-organizer">
-          Creative Computing Society presents
+          Creative Computing Society <span>presents</span>
         </p>
         <PixelWordmark title={`HackTU ${HACKATHON_VERSION}.0`} />
         <div className="date-ticket">
