@@ -107,7 +107,7 @@ type Sponsor = {
 };
 
 export const SPONSORS: Record<string, Sponsor[]> = {
-  "Hackathon Sponsor": [
+  "Hackathon Partner": [
     { link: "https://mlh.io/", name: "Major League Hacking", logo: "/sponsors/mlh.svg", width: 311, height: 131 },
   ],
   "Platform Partner": [
