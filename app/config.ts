@@ -111,13 +111,10 @@ export const SPONSORS: Record<string, Sponsor[]> = {
     { link: "https://mlh.io/", name: "Major League Hacking", logo: "/sponsors/mlh.svg", width: 311, height: 131 },
   ],
   "Platform Partner": [
-    { link: "https://devfolio.co/", name: "Devfolio", logo: "/sponsors/devfolio.png", width: 616, height: 128, alt: "DEVFOLIO LOGO" },
+    { link: "https://devfolio.co/", name: "Devfolio", logo: "/sponsors/devfolio.webp", width: 616, height: 128, alt: "DEVFOLIO LOGO" },
   ],
   "Power Sponsor": [
-    { link: "https://www.kk-houwa.co.jp/", name: "Howa", logo: "/sponsors/howa1.png", width: 616, height: 128 },
-    { link: "https://www.kk-houwa.co.jp/", name: "Howa", logo: "/sponsors/howa2.png", width: 616, height: 128 },
-    { link: "https://www.kk-houwa.co.jp/", name: "Howa", logo: "/sponsors/howa3.png", width: 616, height: 128 },
-    { link: "https://www.kk-houwa.co.jp/", name: "Howa", logo: "/sponsors/howa4.png", width: 616, height: 128 },
+    { link: "https://www.kk-houwa.co.jp/", name: "Howa", logo: "/sponsors/howa.webp", width: 616, height: 128 },
   ],
   "Associate Sponsor": [
     { link: "https://codecrafters.io", name: "CodeCrafters", logo: "/sponsors/codecrafters.svg", width: 27, height: 19, symbolOnly: true },

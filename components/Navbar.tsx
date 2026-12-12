@@ -11,10 +11,11 @@ export default function Navbar({ items }: {
         <Link className="site-brand" href="/" aria-label="HackTU home">
           <Image
             className="site-brand-logo"
-            src="/ccs_logo_white.png"
+            src="/hacktu.webp"
             alt="Creative Computing Society"
-            width={40}
-            height={40}
+            width={100}
+            height={100}
+            unoptimized
           />
           <span>HackTU</span>
         </Link>
