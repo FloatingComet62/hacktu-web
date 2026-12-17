@@ -959,10 +959,6 @@
     box-shadow: 4px 4px var(--ink);
 }
 
-.sponsor-card:nth-child(3n + 1) h3 { background: var(--tile-pink); }
-.sponsor-card:nth-child(3n + 2) h3 { background: var(--tile-blue); }
-.sponsor-card:nth-child(3n + 3) h3 { background: var(--tile-green); }
-
 .sponsor-link {
     position: relative;
     display: flex;

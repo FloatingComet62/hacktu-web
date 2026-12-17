@@ -61,7 +61,7 @@ export const FAQ = [
   f("Who all are eligible to participate?", "Any student pursuing a college degree can participate."),
   f("It is my first hackathon, what's something I should know?", "Hackathons aren't just about winning (though that's always exciting!); they're incredible opportunities to network and connect with like-minded people (many of our community core members first met at hackathons). Whether you win or lose, you're guaranteed to learn something valuable. Approach it with a mindset of growth and discovery, and we promise you'll have a great time!"),
   f("What is the Round 0 / Checkpoint 0?", "Round 0 is the preliminary round for this hackathon, where participants are required to submit a PowerPoint presentation (PPT) outlining their idea or solution. The evaluation of these submissions will determine eligibility for offline participation in the hackathon."),
-  f("Where and how do I submit my PPT for Round 0?", `You can submit your PPT for Round 0 by visiting ${SUBMISSION_PORTAL_LINK}. Follow the instructions on the portal to upload your submission before the deadline, i.e. ${REGISTERATION_DEADLINE_FMT}, 11:59 p.m. Ensure your file meets the required guidelines for successful submission.`),
+  // f("Where and how do I submit my PPT for Round 0?", `You can submit your PPT for Round 0 by visiting ${SUBMISSION_PORTAL_LINK}. Follow the instructions on the portal to upload your submission before the deadline, i.e. ${REGISTERATION_DEADLINE_FMT}, 11:59 p.m. Ensure your file meets the required guidelines for successful submission.`),
   f("Where is it being held?", `HackTU ${HACKATHON_VERSION}.0 is a Physical Hackathon. You will have to attend the hackathon in offline mode at Thapar Institute of Engineering and Technology, Patiala, Punjab. Necessary information will be provided to participants through their registered mail.`),
   f("Can we participate individually", "No, we firmly believe in the power of collaborative learning and encourage participants to form teams (3-5). Join forces, amplify your skills, and embark on a collective journey of innovation at our upcoming event!"),
   f("Will there be food arrangements", "We've got you covered with delicious meals and refreshing treats to keep your energy high throughout the event. Your sustenance is as important to us as your creativity! Rest assured, your well-being is our priority."),
@@ -98,9 +98,6 @@ export const SPONSORS: Record<string, Sponsor[]> = {
   "Hackathon Partner": [
     { link: "https://mlh.io/", name: "Major League Hacking", logo: "/sponsors/mlh.svg", width: 311, height: 131 },
   ],
-  "Platform Partner": [
-    { link: "https://devfolio.co/", name: "Devfolio", logo: "/sponsors/devfolio.webp", width: 616, height: 128, alt: "DEVFOLIO LOGO" },
-  ],
   "Power Sponsor": [
     { link: "https://www.kk-houwa.co.jp/", name: "Howa", logo: "/sponsors/howa.webp", width: 616, height: 128 },
   ],
@@ -111,6 +108,16 @@ export const SPONSORS: Record<string, Sponsor[]> = {
   "Associate Sponsor ": [
     { link: "https://n8n.io", name: "N8N", logo: "/sponsors/n8n.svg", width: 27, height: 19, symbolOnly: true },
   ],
+  "Platform Partner": [
+    { link: "https://devfolio.co/", name: "Devfolio", logo: "/sponsors/devfolio.webp", width: 616, height: 128, alt: "DEVFOLIO LOGO" },
+  ],
+};
+export const SPONSOR_COLORS: Record<string, string> = {
+  "Hackathon Partner": "var(--tile-pink)",
+  "Platform Partner": "var(--tile-blue)",
+  "Power Sponsor": "var(--tile-green)",
+  "Associate Sponsor": "var(--tile-purple)",
+  "Associate Sponsor ": "var(--tile-purple)",
 };
 export const SPONSOR_PACKET = "https://drive.google.com/file/d/1yw9vDo41PjE309vj6tjFnPKELxVcyM_o/view?usp=sharing";
 

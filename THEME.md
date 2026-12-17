@@ -44,8 +44,8 @@ box-shadow: 4px 4px var(--ink);
 ```
 
 Header bar: `padding .7rem 1rem`, `border-bottom: 2px solid var(--ink)`,
-Nippo 700, background cycles `--tile-pink / --tile-blue / --tile-green` via
-`:nth-child(3n+k)`. Body copy: Cabinet, ~1.02rem.
+Nippo 700, background mapped per sponsor title in `components/Sponsor.tsx`
+(`SPONSOR_COLORS`), defaulting to `--tile-gold`. Body copy: Cabinet, ~1.02rem.
 
 ## Pixel scenery (decor, `aria-hidden`)
 

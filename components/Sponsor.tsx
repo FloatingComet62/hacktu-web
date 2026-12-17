@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { SPONSORS } from "@/app/config";
+import { SPONSORS, SPONSOR_COLORS } from "@/app/config";
 
 export default function Sponsor() {
   return (
@@ -8,7 +8,7 @@ export default function Sponsor() {
       <div className="sponsor-grid">
         {Object.entries(SPONSORS).map(([title, sponsors]) => (
           <div className="sponsor-card" key={title}>
-            <h3>{title}</h3>
+            <h3 style={{ background: SPONSOR_COLORS[title] ?? "var(--tile-gold)" }}>{title}</h3>
             {sponsors.map(({ link, name, logo, width, height, alt, symbolOnly }) => (
               <a className="sponsor-link" href={link} key={link}>
                 <Image
