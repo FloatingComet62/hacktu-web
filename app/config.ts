@@ -8,7 +8,7 @@ export const REGISTERATION_DEADLINE_INCLUSIVE_DAY = "2027-01-18";
 export const REGISTERATION_DEADLINE = "2027-01-18T18:30:00Z";
 export const REGISTERATION_DEADLINE_FMT = "January 18 2027";
 export const YEAR = "2027";
-export const CONTACT_DETAILS = "+91 7388878724 +91 7821800212 support@ccstiet.com";
+export const CONTACT_DETAILS = "+91 7388878724 +91 7821800212 ccs@thapar.edu";
 export const NAVBAR = [
   n("About", "#aboutus"),
   n("Prizes", "#prizes"),
