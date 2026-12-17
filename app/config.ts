@@ -106,6 +106,9 @@ export const SPONSORS: Record<string, Sponsor[]> = {
   ],
   "Associate Sponsor": [
     { link: "https://codecrafters.io", name: "CodeCrafters", logo: "/sponsors/codecrafters.svg", width: 27, height: 19, symbolOnly: true },
+  ],
+  // this is intentional, not a mistake, this is done so that the sponsor is on a different block
+  "Associate Sponsor ": [
     { link: "https://n8n.io", name: "N8N", logo: "/sponsors/n8n.svg", width: 27, height: 19, symbolOnly: true },
   ],
 };
