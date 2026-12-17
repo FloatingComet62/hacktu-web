@@ -106,6 +106,7 @@ export const SPONSORS: Record<string, Sponsor[]> = {
   ],
   "Associate Sponsor": [
     { link: "https://codecrafters.io", name: "CodeCrafters", logo: "/sponsors/codecrafters.svg", width: 27, height: 19, symbolOnly: true },
+    { link: "https://n8n.io", name: "N8N", logo: "/sponsors/n8n.svg", width: 27, height: 19, symbolOnly: true },
   ],
 };
 export const SPONSOR_PACKET = "https://drive.google.com/file/d/1yw9vDo41PjE309vj6tjFnPKELxVcyM_o/view?usp=sharing";
