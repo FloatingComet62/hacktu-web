@@ -43,9 +43,9 @@ export const SPONSORED_TRACKS = [
 const RUPEE_SYMBOL = "₹";
 const prize_value = [70, 45, 30, 10, 10, 15];
 export const PRIZES = [
-  p("1st:", pv(0)),
-  p("2nd:", pv(1)),
-  p("3rd:", pv(2)),
+  p("1st", pv(0)),
+  p("2nd", pv(1)),
+  p("3rd", pv(2)),
   p("All First Years Team", pv(3)),
   p("All Girls Team", pv(4)),
   p("Howa Co., and Ltd.", pv(5)),
