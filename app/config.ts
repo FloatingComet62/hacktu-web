@@ -101,15 +101,15 @@ export const SPONSORS: Record<string, Sponsor[]> = {
   "Power Sponsor": [
     { link: "https://www.kk-houwa.co.jp/", name: "Howa", logo: "/sponsors/howa.webp", width: 616, height: 128 },
   ],
+  "Platform Partner": [
+    { link: "https://devfolio.co/", name: "Devfolio", logo: "/sponsors/devfolio.webp", width: 616, height: 128, alt: "DEVFOLIO LOGO" },
+  ],
   "Associate Sponsor": [
     { link: "https://codecrafters.io", name: "CodeCrafters", logo: "/sponsors/codecrafters.svg", width: 27, height: 19, symbolOnly: true },
   ],
   // this is intentional, not a mistake, this is done so that the sponsor is on a different block
   "Associate Sponsor ": [
     { link: "https://n8n.io", name: "N8N", logo: "/sponsors/n8n.svg", width: 27, height: 19, symbolOnly: true },
-  ],
-  "Platform Partner": [
-    { link: "https://devfolio.co/", name: "Devfolio", logo: "/sponsors/devfolio.webp", width: 616, height: 128, alt: "DEVFOLIO LOGO" },
   ],
 };
 export const SPONSOR_COLORS: Record<string, string> = {
