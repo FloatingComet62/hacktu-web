@@ -1,16 +1,17 @@
 export const HACKATHON_VERSION = 8;
-export const SUBMISSION_PORTAL_LINK = "https://submit.ccstiet.com";
+export const SUBMISSION_PORTAL_LINK = "https://hacktu.ccstiet.com/submit";
 export const HACKATHON_DATE_FMT = "6–7 February";
 export const HACKATHON_DATE_NO_TIME = "2027-02-06";
 export const HACKATHON_DATE = "2027-02-06T05:30:00Z";
 export const HACKATHON_END_DATE = "2027-02-07";
-export const REGISTERATION_DEADLINE_INCLUSIVE_DAY = "2027-01-24";
-export const REGISTERATION_DEADLINE = "2027-01-24T18:30:00Z";
-export const REGISTERATION_DEADLINE_FMT = "January 24 2027";
+export const REGISTERATION_DEADLINE_INCLUSIVE_DAY = "2027-01-18";
+export const REGISTERATION_DEADLINE = "2027-01-18T18:30:00Z";
+export const REGISTERATION_DEADLINE_FMT = "January 18 2027";
 export const YEAR = "2027";
 export const CONTACT_DETAILS = "+91 7388878724 +91 7821800212 support@ccstiet.com";
 export const NAVBAR = [
   n("About", "#aboutus"),
+  n("Prizes", "#prizes"),
   n("Tracks", "#tracks"),
   n("Sponsors", "#sponsor"),
   n("FAQs", "#faq"),
@@ -26,20 +27,33 @@ export const TRACKS = [
 ] as Track[];
 export const SPONSORED_TRACKS = [
   st("Reliable Manufacturing Progress Tracking", "Develop a reliable and cost-effective system to capture and monitor manufacturing milestone completion in custom press die production. The solution should prevent missed entries, reduce manual reporting, minimize employee workload and improve manufacturing progress visibility.",
+    "Howa Co., and Ltd.",
     [
-      { link: "https://drive.google.com/file/d/1QHPnTuw0s01JYzI3feSSkFOZC7Fgkn8o/view", label: "Dataset" }
+      { link: "https://docs.google.com/document/d/14pW0sBAkrF3S9X04FyA9w5tbL3ncVLQ_/edit?usp=drive_link&ouid=100526986639117910876&rtpof=true&sd=true ", label: "More Info" }
     ]
   ),
 
   st("Glove Detection and Rotation Interlock System", "Develop an intelligent safety system that detects individuals wearing work gloves within hazardous machine zones and prevents unsafe spindle rotation. The solution should ensure reliable detection, fail-safe operation and compatibility with existing industrial machinery to enhance workplace safety.",
+    "Howa Co., and Ltd",
     [
-      { link: "https://drive.google.com/file/d/1QHPnTuw0s01JYzI3feSSkFOZC7Fgkn8o/view", label: "Dataset" }
+      { link: "https://docs.google.com/document/d/1BQk1qH67QGnfflGpgC7i0NUz6V5HiAoy/edit?usp=sharing&ouid=100526986639117910876&rtpof=true&sd=true ", label: "More Info" }
     ]
   ),
 ] as SponsorTrack[];
+const RUPEE_SYMBOL = "₹";
+const prize_value = [70, 45, 30, 10, 10, 15];
+export const PRIZES = [
+  p("1st:", pv(0)),
+  p("2nd:", pv(1)),
+  p("3rd:", pv(2)),
+  p("All First Years Team", pv(3)),
+  p("All Girls Team", pv(4)),
+  p("Howa Co., and Ltd.", pv(5)),
+] as Prize[];
+export const PRIZES_NOTE = "There will be 1 Howa Prize Winner. The Howa Prize Winner is still eligible to win top 3 prizes";
 export const TIMELINE = [
-  q("Track Release", "Get ready to innovate! We've revealed the hackathon tracks, each designed to spark creativity and tackle real-world challenges. Gear up to choose your path and make a difference!", "2026-01-01"),
-  q("Idea Submission", "Submit you innovative ideas, as we have limited seats! We're reviewing submissions as they come in, and you'll be notified about your selection status through mail. Don't miss your chance to join HackTU!", "2026-01-02", REGISTERATION_DEADLINE_INCLUSIVE_DAY),
+  q("Track Release", "Get ready to innovate! We've revealed the hackathon tracks, each designed to spark creativity and tackle real-world challenges. Gear up to choose your path and make a difference!", "2026-12-17"),
+  q("Idea Submission", "Submit you innovative ideas, as we have limited seats! We're reviewing submissions as they come in, and you'll be notified about your selection status through mail. Don't miss your chance to join HackTU!", "2026-12-25", REGISTERATION_DEADLINE_INCLUSIVE_DAY),
   q("Hackathon", "The hackathon begins at 11:00 A.M. Teams must be present at the venue to participate in the hackathon. We look forward to welcoming you at Thapar Institute of Engineering and Technology, Patiala", HACKATHON_DATE_NO_TIME, HACKATHON_END_DATE),
 ] as TimelineItem[];
 export const FAQ = [
@@ -99,11 +113,16 @@ export const SPONSOR_PACKET = "https://drive.google.com/file/d/1yw9vDo41PjE309vj
 export type SponsorTrack = {
   name: string;
   description: string;
+  sponsor: string;
   attachments: { link: string; label: string }[];
 };
 export type Track = {
   name: string;
   description: string;
+};
+export type Prize = {
+  name: string;
+  amount: string;
 };
 export type TimelineItem = {
   title: string;
@@ -118,12 +137,18 @@ function f(question: string, answer: string) {
 function t(name: string, description: string) {
   return { name, description };
 }
-function st(name: string, description: string, attachments: { link: string; label: string }[]) {
-  return { name, description, attachments };
+function p(name: string, amount: string) {
+  return { name, amount };
+}
+function st(name: string, description: string, sponsor: string, attachments: { link: string; label: string }[]) {
+  return { name, description, sponsor, attachments };
 }
 function q(title: string, description: string, start_date: string, end_date?: string) {
   return { title, description, start_date: new Date(start_date), end_date: new Date(end_date || start_date) };
 }
 function n(name: string, link: string) {
   return { name, link }
+}
+function pv(index: number) {
+  return `${RUPEE_SYMBOL}${(prize_value[index] * 1000).toLocaleString("en-IN")}`;
 }

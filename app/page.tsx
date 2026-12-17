@@ -4,8 +4,10 @@ import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import LastYear from "@/components/LastYear";
 import Navbar from "@/components/Navbar";
+import Prizes from "@/components/Prizes";
 import ReachPatiala from "@/components/ReachPatiala";
 import Sponsor from "@/components/Sponsor";
+import Timeline from "@/components/Timeline";
 import Tracks from "@/components/Tracks";
 import { NAVBAR } from "./config";
 
@@ -19,6 +21,8 @@ export default function Home() {
           <AboutUs />
           <LastYear />
         </div>
+        <Prizes />
+        <Timeline />
         <Tracks />
         <Sponsor />
         <FAQs />
