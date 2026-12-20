@@ -8,6 +8,15 @@ export const REGISTERATION_DEADLINE_INCLUSIVE_DAY = "2027-01-18";
 export const REGISTERATION_DEADLINE = "2027-01-18T18:30:00Z";
 export const REGISTERATION_DEADLINE_FMT = "January 18 2027";
 export const YEAR = "2027";
+export const SITE_URL = "https://hacktu.ccstiet.com".replace(/\/$/, "");
+export const SITE_NAME = "HackTU";
+export const ORGANIZER_NAME = "Creative Computing Society";
+export const VENUE_NAME = "Thapar Institute of Engineering and Technology";
+export const VENUE_SHORT_NAME = "Thapar Institute";
+export const VENUE_CITY = "Patiala";
+export const VENUE_REGION = "Punjab";
+export const TEAM_SIZE = "3-5";
+export const SITE_DESCRIPTION = `HackTU ${HACKATHON_VERSION}.0 is an MLH Official in-person hackathon on ${HACKATHON_DATE_FMT} ${YEAR} at ${VENUE_NAME}, ${VENUE_CITY}, organized by ${ORGANIZER_NAME}. Teams of ${TEAM_SIZE} students compete for cash prizes across six tracks.`;
 export const CONTACT_DETAILS = "+91 7388878724 +91 7821800212 ccs@thapar.edu";
 export const NAVBAR = [
   n("About", "#aboutus"),
@@ -27,14 +36,14 @@ export const TRACKS = [
 ] as Track[];
 export const SPONSORED_TRACKS = [
   st("Reliable Manufacturing Progress Tracking", "Develop a reliable and cost-effective system to capture and monitor manufacturing milestone completion in custom press die production. The solution should prevent missed entries, reduce manual reporting, minimize employee workload and improve manufacturing progress visibility.",
-    "Howa Co., and Ltd.",
+    "Howa Co., Ltd.",
     [
       { link: "https://docs.google.com/document/d/14pW0sBAkrF3S9X04FyA9w5tbL3ncVLQ_/edit?usp=drive_link&ouid=100526986639117910876&rtpof=true&sd=true ", label: "More Info" }
     ]
   ),
 
   st("Glove Detection and Rotation Interlock System", "Develop an intelligent safety system that detects individuals wearing work gloves within hazardous machine zones and prevents unsafe spindle rotation. The solution should ensure reliable detection, fail-safe operation and compatibility with existing industrial machinery to enhance workplace safety.",
-    "Howa Co., and Ltd",
+    "Howa Co., Ltd.",
     [
       { link: "https://docs.google.com/document/d/1BQk1qH67QGnfflGpgC7i0NUz6V5HiAoy/edit?usp=sharing&ouid=100526986639117910876&rtpof=true&sd=true ", label: "More Info" }
     ]
@@ -48,29 +57,29 @@ export const PRIZES = [
   p("3rd", pv(2)),
   p("All First Years Team", pv(3)),
   p("All Girls Team", pv(4)),
-  p("Howa Co., and Ltd.", pv(5)),
+  p("Howa Co., Ltd.", pv(5)),
 ] as Prize[];
 export const PRIZES_NOTE = "There will be 1 Howa Prize Winner. The Howa Prize Winner is still eligible to win top 3 prizes";
-export const PPI_NOTE = "Howa Co., and Ltd. is offering PPI Opportunity to the participants";
+export const PPI_NOTE = "Howa Co., Ltd. is offering PPI Opportunity to the participants";
 export const TIMELINE = [
   q("Track Release", "Get ready to innovate! We've revealed the hackathon tracks, each designed to spark creativity and tackle real-world challenges. Gear up to choose your path and make a difference!", "2026-12-17"),
-  q("Idea Submission", "Submit you innovative ideas, as we have limited seats! We're reviewing submissions as they come in, and you'll be notified about your selection status through mail. Don't miss your chance to join HackTU!", "2026-12-25", REGISTERATION_DEADLINE_INCLUSIVE_DAY),
+  q("Idea Submission", "Submit your innovative ideas, as we have limited seats! We're reviewing submissions as they come in, and you'll be notified about your selection status through mail. Don't miss your chance to join HackTU!", "2026-12-25", REGISTERATION_DEADLINE_INCLUSIVE_DAY),
   q("Hackathon", "The hackathon begins at 11:00 A.M. Teams must be present at the venue to participate in the hackathon. We look forward to welcoming you at Thapar Institute of Engineering and Technology, Patiala", HACKATHON_DATE_NO_TIME, HACKATHON_END_DATE),
 ] as TimelineItem[];
 export const FAQ = [
   f("What is a Hackathon?", "A hackathon is an event, usually hosted by a tech company or organization, where programmers get together for a short period of time to collaborate on a project (usually a website or an app)."),
-  f("Who all are eligible to participate?", "Any student pursuing a college degree can participate."),
+  f("Who is eligible to participate?", "Any student pursuing a college degree can participate."),
   f("It is my first hackathon, what's something I should know?", "Hackathons aren't just about winning (though that's always exciting!); they're incredible opportunities to network and connect with like-minded people (many of our community core members first met at hackathons). Whether you win or lose, you're guaranteed to learn something valuable. Approach it with a mindset of growth and discovery, and we promise you'll have a great time!"),
   f("What is the Round 0 / Checkpoint 0?", "Round 0 is the preliminary round for this hackathon, where participants are required to submit a PowerPoint presentation (PPT) outlining their idea or solution. The evaluation of these submissions will determine eligibility for offline participation in the hackathon."),
   // f("Where and how do I submit my PPT for Round 0?", `You can submit your PPT for Round 0 by visiting ${SUBMISSION_PORTAL_LINK}. Follow the instructions on the portal to upload your submission before the deadline, i.e. ${REGISTERATION_DEADLINE_FMT}, 11:59 p.m. Ensure your file meets the required guidelines for successful submission.`),
   f("Where is it being held?", `HackTU ${HACKATHON_VERSION}.0 is a Physical Hackathon. You will have to attend the hackathon in offline mode at Thapar Institute of Engineering and Technology, Patiala, Punjab. Necessary information will be provided to participants through their registered mail.`),
-  f("Can we participate individually", "No, we firmly believe in the power of collaborative learning and encourage participants to form teams (3-5). Join forces, amplify your skills, and embark on a collective journey of innovation at our upcoming event!"),
-  f("Will there be food arrangements", "We've got you covered with delicious meals and refreshing treats to keep your energy high throughout the event. Your sustenance is as important to us as your creativity! Rest assured, your well-being is our priority."),
+  f("Can we participate individually?", "No, we firmly believe in the power of collaborative learning and encourage participants to form teams (3-5). Join forces, amplify your skills, and embark on a collective journey of innovation at our upcoming event!"),
+  f("Will there be food arrangements?", "We've got you covered with delicious meals and refreshing treats to keep your energy high throughout the event. Your sustenance is as important to us as your creativity! Rest assured, your well-being is our priority."),
   f("I've already applied but my application status is still pending", "Be patient, we've got so many registrations, we are still in the process of accepting teams, just hold on for some time."),
-  f("Can I use a project that was previously bult for a hackathon", "No, you cannot use a project that was previously built. All hackathon projects must be created from scratch during the event's timeline to ensure fairness and creativity. Additionally, all participants must comply with the MLH Code of Conduct to maintain a positive and inclusive environment."),
+  f("Can I use a project that was previously built for a hackathon?", "No, you cannot use a project that was previously built. All hackathon projects must be created from scratch during the event's timeline to ensure fairness and creativity. Additionally, all participants must comply with the MLH Code of Conduct to maintain a positive and inclusive environment."),
   f("What if I feel sleepy during the Hackathon?", "We will try our best to have engaging activities at every hour but just incase you lose it all, we'll have you covered with special resting zones. Otherwise feel free to have a quick nap at your desk"),
   f("I got selected!, what do I have to bring?", "Check-in timing is strictly 9:30 AM to 10:45 AM. Bring your valid ID cards (e.g. Aadhar Card, College ID card), it is essential for entering the venue"),
-  f("Curious about something else", `Contact us at: ${CONTACT_DETAILS}`)
+  f("Curious about something else?", `Contact us at: ${CONTACT_DETAILS}`)
 ] as { question: string, answer: string }[]
 export const FOOTER_LINKS = {
   about: "https://www.ccstiet.com/",

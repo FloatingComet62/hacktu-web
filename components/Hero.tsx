@@ -2,6 +2,8 @@ import {
   HACKATHON_DATE_FMT,
   HACKATHON_DATE_NO_TIME,
   HACKATHON_VERSION,
+  VENUE_CITY,
+  VENUE_NAME,
 } from "@/app/config";
 import HeroRegistration from "./HeroRegistration";
 
@@ -22,10 +24,10 @@ const tilePaths = [
   { side: "right", symbols: ["✧", "≋", "⌁", "▤", "◇", "⌗"] },
 ];
 
-function PixelWordmark({ title }: { title: string }) {
+function PixelWordmark({ title, label }: { title: string; label: string }) {
   return (
     <h1 id="hero-title" className="hero-title">
-      <span className="sr-only">{title}</span>
+      <span className="sr-only">{label}</span>
       <span className="pixel-wordmark" aria-hidden="true">
         {Array.from(title.toUpperCase(), (character, index) => {
           const rows = glyphs[character];
@@ -86,7 +88,10 @@ export default function Hero() {
         <p className="hero-organizer">
           Creative Computing Society <span>presents</span>
         </p>
-        <PixelWordmark title={`HackTU ${HACKATHON_VERSION}.0`} />
+        <PixelWordmark
+          title={`HackTU ${HACKATHON_VERSION}.0`}
+          label={`HackTU ${HACKATHON_VERSION}.0: MLH Official Hackathon, ${HACKATHON_DATE_FMT} ${year}, ${VENUE_NAME}, ${VENUE_CITY}`}
+        />
         <div className="date-ticket">
           <div className="date-ticket-face">
             <span aria-hidden="true">◆</span>

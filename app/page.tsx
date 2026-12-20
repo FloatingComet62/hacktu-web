@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import Prizes from "@/components/Prizes";
 import ReachPatiala from "@/components/ReachPatiala";
 import Sponsor from "@/components/Sponsor";
+import StructuredData from "@/components/StructuredData";
 import Timeline from "@/components/Timeline";
 import Tracks from "@/components/Tracks";
 import { NAVBAR } from "./config";
@@ -14,6 +15,7 @@ import { NAVBAR } from "./config";
 export default function Home() {
   return (
     <>
+      <StructuredData />
       <Navbar items={NAVBAR} />
       <main>
         <Hero />

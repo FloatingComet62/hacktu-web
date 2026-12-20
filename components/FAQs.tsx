@@ -10,7 +10,8 @@ export default function FAQs() {
           {FAQ.map(({ question, answer }) => (
             <AccordionItem className="faq-item" value={question} key={question}>
               <AccordionTrigger className="faq-trigger">{question}</AccordionTrigger>
-              <AccordionContent className="faq-answer">{answer}</AccordionContent>
+              {/* forceMount keeps answers in the server-rendered HTML (closed panels stay `hidden`) so crawlers and AI engines can read them. */}
+              <AccordionContent className="faq-answer" forceMount>{answer}</AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>

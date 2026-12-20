@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+import { VENUE_CITY, VENUE_NAME } from "../config";
+
+export const metadata: Metadata = {
+  title: `Getting to ${VENUE_CITY} by train, road and air`,
+  description: `How to reach ${VENUE_NAME}, ${VENUE_CITY} for HackTU: nearest railway station and airport, bus and cab options, approximate fares and travel times from Delhi, Chandigarh and Ambala.`,
+  alternates: { canonical: "/reach_patiala" },
+};
+
 export default function ReachPatialaPage() {
   return (
     <main className="travel-page">
