@@ -51,6 +51,7 @@ export const PRIZES = [
   p("Howa Co., and Ltd.", pv(5)),
 ] as Prize[];
 export const PRIZES_NOTE = "There will be 1 Howa Prize Winner. The Howa Prize Winner is still eligible to win top 3 prizes";
+export const PPI_NOTE = "Howa Co., and Ltd. is offering PPI Opportunity to the participants";
 export const TIMELINE = [
   q("Track Release", "Get ready to innovate! We've revealed the hackathon tracks, each designed to spark creativity and tackle real-world challenges. Gear up to choose your path and make a difference!", "2026-12-17"),
   q("Idea Submission", "Submit you innovative ideas, as we have limited seats! We're reviewing submissions as they come in, and you'll be notified about your selection status through mail. Don't miss your chance to join HackTU!", "2026-12-25", REGISTERATION_DEADLINE_INCLUSIVE_DAY),

@@ -1,4 +1,4 @@
-import { PRIZES, PRIZES_NOTE } from "@/app/config";
+import { PRIZES, PRIZES_NOTE, PPI_NOTE } from "@/app/config";
 
 const PODIUM_PLACES = ["first", "second", "third"] as const;
 
@@ -30,7 +30,8 @@ export default function Prizes() {
             </article>
           ))}
         </div>
-        <p className="prizes-note">{PRIZES_NOTE}</p>
+        {PRIZES_NOTE.length > 0 && <p className="prizes-note">{PRIZES_NOTE}</p>}
+        {PPI_NOTE.length > 0 && <p className="prizes-note">{PPI_NOTE}</p>}
       </div>
     </section>
   );
