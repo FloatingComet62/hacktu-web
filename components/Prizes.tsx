@@ -30,8 +30,18 @@ export default function Prizes() {
             </article>
           ))}
         </div>
-        {PRIZES_NOTE.length > 0 && <p className="prizes-note">{PRIZES_NOTE}</p>}
-        {PPI_NOTE.length > 0 && <p className="prizes-note">{PPI_NOTE}</p>}
+        {/* {PRIZES_NOTE.length > 0 && <p className="prizes-note">{PRIZES_NOTE}</p>} */}
+        {/* {PPI_NOTE.length > 0 && <p className="prizes-note">{PPI_NOTE}</p>} */}
+        
+        <div className="ppi-note">
+        <article className="prize-card" key={"ppi_note"}>
+              <h3>{"Pre-placement Interview"}</h3>
+              <p className="prize-amount">{"Howa Co., Ltd. is offering PPI Opportunity to the participants"}</p>
+            </article>
+            </div>
+        {PRIZES_NOTE.length > 0 && (
+  <p className="prizes-note">{PRIZES_NOTE}</p>
+)}
       </div>
     </section>
   );
