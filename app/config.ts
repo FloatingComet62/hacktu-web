@@ -38,14 +38,14 @@ export const SPONSORED_TRACKS = [
   st("Reliable Manufacturing Progress Tracking", "Develop a reliable and cost-effective system to capture and monitor manufacturing milestone completion in custom press die production. The solution should prevent missed entries, reduce manual reporting, minimize employee workload and improve manufacturing progress visibility.",
     "Howa Co., Ltd.",
     [
-      { link: "https://docs.google.com/document/d/14pW0sBAkrF3S9X04FyA9w5tbL3ncVLQ_/edit?usp=drive_link&ouid=100526986639117910876&rtpof=true&sd=true ", label: "More Info" }
+      { link: "/rmpt", label: "More Info" }
     ]
   ),
 
   st("Glove Detection and Rotation Interlock System", "Develop an intelligent safety system that detects individuals wearing work gloves within hazardous machine zones and prevents unsafe spindle rotation. The solution should ensure reliable detection, fail-safe operation and compatibility with existing industrial machinery to enhance workplace safety.",
     "Howa Co., Ltd.",
     [
-      { link: "https://docs.google.com/document/d/1BQk1qH67QGnfflGpgC7i0NUz6V5HiAoy/edit?usp=sharing&ouid=100526986639117910876&rtpof=true&sd=true ", label: "More Info" }
+      { link: "/gdri", label: "More Info" }
     ]
   ),
 ] as SponsorTrack[];
