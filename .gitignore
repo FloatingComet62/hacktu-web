@@ -12,6 +12,8 @@
 
 # testing
 /coverage
+/mock/.track-locks.json
+/mock/.track-locks.tmp
 
 # next.js
 /.next/

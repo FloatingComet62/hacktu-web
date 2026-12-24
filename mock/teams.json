@@ -1,0 +1,14 @@
+[
+  {
+    "teamId": "team-unlocked",
+    "leaderEmail": "arai_be24@thapar.edu",
+    "memberEmails": ["vmittal2_be24@thapar.edu", "shubh2007rai@gmail.com"],
+    "trackId": null
+  },
+  {
+    "teamId": "team-locked",
+    "leaderEmail": "floatingcomet62@gmail.com",
+    "memberEmails": ["aarghtrash@gmail.com"],
+    "trackId": null
+  }
+]

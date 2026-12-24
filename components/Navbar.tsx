@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { YEAR } from "../app/config"
+import GoogleSignInButton from "@/components/GoogleSignInButton";
+import { YEAR } from "../app/config";
 
 export default function Navbar({ items }: {
   items: { name: string; link: string }[];
@@ -21,12 +22,15 @@ export default function Navbar({ items }: {
         </Link>
         <nav className="site-nav" aria-label="Main navigation">
           {items.map(({ name, link }) => (
-            <a href={link} key={link}>{name}</a>
+            <Link href={`/${link}`} key={link}>{name}</Link>
           ))}
         </nav>
-        <a className="arcade-button arcade-button--small" href="#registration">
-          Registration <span aria-hidden="true">↓</span>
-        </a>
+        <div className="site-header-actions">
+          <Link className="arcade-button arcade-button--small" href="/#registration">
+            Registration <span aria-hidden="true">↓</span>
+          </Link>
+          <GoogleSignInButton />
+        </div>
         <Image
           className="site-mlh-badge"
           src={`https://s3.amazonaws.com/logged-assets/trust-badge/${YEAR}/mlh-trust-badge-${YEAR}-white.svg`}

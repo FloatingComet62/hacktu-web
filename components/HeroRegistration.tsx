@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   HACKATHON_DATE,
   HACKATHON_END_DATE,
@@ -20,7 +21,10 @@ export default function HeroRegistration() {
   return (
     <div className="hero-actions" id="registration">
       {!registrationClosed ? (
-        <ApplyWithDevfolio />
+        <>
+          <ApplyWithDevfolio />
+          <p className="registration-next">then</p>
+        </>
       ) : !eventStarted ? (
         <div className="registration-status">
           <p>Registration is closed. HackTU starts in</p>
@@ -31,6 +35,7 @@ export default function HeroRegistration() {
           {eventEnded ? "Thank you for a wonderful event!" : "Hackathon is live!"}
         </p>
       )}
+      <Link className="arcade-button" href="/submit">Select a track</Link>
     </div>
   );
 }

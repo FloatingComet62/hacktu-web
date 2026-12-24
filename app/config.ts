@@ -27,28 +27,28 @@ export const NAVBAR = [
   n("Contact", "#footer"),
 ]
 export const TRACKS = [
-  t("Defence Tech and Cyber Frontiers", "Explore defence technology, cybersecurity, secure communications and digital resilience. Build innovative solutions that safeguard people, institutions and critical infrastructure."),
-  t("Life Tech, Human Evolution and Smart Living", "Reimagine everyday life through healthcare, biotechnology, education, accessibility, sustainability and smart cities. Develop solutions for a healthier, smarter and more inclusive future."),
-  t("Hardware, Robotics and Drone Technology", "Take innovation beyond the screen through hardware, robotics, IoT, embedded systems and drone technology. Transform ideas into intelligent devices and tangible engineering solutions."),
-  t("Gaming and Extended Reality", "Redefine digital experiences through game development, AR, VR and mixed reality. Create immersive worlds, interactive simulations and engaging experiences across diverse domains."),
-  t("Industrial Automation and Smart Workspaces", "Transform industries and workplaces through intelligent automation, process optimization and digital transformation. Build solutions that enhance productivity, operational efficiency and resource utilization."),
-  t("Open Innovation", "Break conventional boundaries and explore ideas beyond predefined domains. Leverage emerging technologies and interdisciplinary approaches to solve real-world challenges through creative and impactful solutions."),
-] as Track[];
+  t("defence-tech", "Defence Tech and Cyber Frontiers", "Explore defence technology, cybersecurity, secure communications and digital resilience. Build innovative solutions that safeguard people, institutions and critical infrastructure."),
+  t("life-tech", "Life Tech, Human Evolution and Smart Living", "Reimagine everyday life through healthcare, biotechnology, education, accessibility, sustainability and smart cities. Develop solutions for a healthier, smarter and more inclusive future."),
+  t("hardware-robotics-drones", "Hardware, Robotics and Drone Technology", "Take innovation beyond the screen through hardware, robotics, IoT, embedded systems and drone technology. Transform ideas into intelligent devices and tangible engineering solutions."),
+  t("gaming-xr", "Gaming and Extended Reality", "Redefine digital experiences through game development, AR, VR and mixed reality. Create immersive worlds, interactive simulations and engaging experiences across diverse domains."),
+  t("industrial-automation", "Industrial Automation and Smart Workspaces", "Transform industries and workplaces through intelligent automation, process optimization and digital transformation. Build solutions that enhance productivity, operational efficiency and resource utilization."),
+  t("open-innovation", "Open Innovation", "Break conventional boundaries and explore ideas beyond predefined domains. Leverage emerging technologies and interdisciplinary approaches to solve real-world challenges through creative and impactful solutions."),
+];
 export const SPONSORED_TRACKS = [
-  st("Reliable Manufacturing Progress Tracking", "Develop a reliable and cost-effective system to capture and monitor manufacturing milestone completion in custom press die production. The solution should prevent missed entries, reduce manual reporting, minimize employee workload and improve manufacturing progress visibility.",
+  st("manufacturing-progress", "Reliable Manufacturing Progress Tracking", "Develop a reliable and cost-effective system to capture and monitor manufacturing milestone completion in custom press die production. The solution should prevent missed entries, reduce manual reporting, minimize employee workload and improve manufacturing progress visibility.",
     "Howa Co., Ltd.",
     [
       { link: "/rmpt", label: "More Info" }
     ]
   ),
 
-  st("Glove Detection and Rotation Interlock System", "Develop an intelligent safety system that detects individuals wearing work gloves within hazardous machine zones and prevents unsafe spindle rotation. The solution should ensure reliable detection, fail-safe operation and compatibility with existing industrial machinery to enhance workplace safety.",
+  st("glove-detection", "Glove Detection and Rotation Interlock System", "Develop an intelligent safety system that detects individuals wearing work gloves within hazardous machine zones and prevents unsafe spindle rotation. The solution should ensure reliable detection, fail-safe operation and compatibility with existing industrial machinery to enhance workplace safety.",
     "Howa Co., Ltd.",
     [
       { link: "/gdri", label: "More Info" }
     ]
   ),
-] as SponsorTrack[];
+];
 const RUPEE_SYMBOL = "₹";
 const prize_value = [70, 45, 30, 10, 10, 15];
 export const PRIZES = [
@@ -131,13 +131,12 @@ export const SPONSOR_COLORS: Record<string, string> = {
 };
 export const SPONSOR_PACKET = "https://drive.google.com/file/d/1yw9vDo41PjE309vj6tjFnPKELxVcyM_o/view?usp=sharing";
 
-export type SponsorTrack = {
-  name: string;
-  description: string;
+export type SponsorTrack = Track & {
   sponsor: string;
   attachments: { link: string; label: string }[];
 };
 export type Track = {
+  id: string;
   name: string;
   description: string;
 };
@@ -155,14 +154,14 @@ export type TimelineItem = {
 function f(question: string, answer: string) {
   return { question, answer };
 }
-function t(name: string, description: string) {
-  return { name, description };
+function t(id: string, name: string, description: string): Track {
+  return { id, name, description };
 }
 function p(name: string, amount: string) {
   return { name, amount };
 }
-function st(name: string, description: string, sponsor: string, attachments: { link: string; label: string }[]) {
-  return { name, description, sponsor, attachments };
+function st(id: string, name: string, description: string, sponsor: string, attachments: SponsorTrack["attachments"]): SponsorTrack {
+  return { id, name, description, sponsor, attachments };
 }
 function q(title: string, description: string, start_date: string, end_date?: string) {
   return { title, description, start_date: new Date(start_date), end_date: new Date(end_date || start_date) };
