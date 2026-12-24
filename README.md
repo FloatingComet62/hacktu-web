@@ -19,7 +19,9 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 Devfolio handles team registration. `/submit` uses Google sign-in and the verified Google email to find the corresponding Devfolio team. Only the leader can confirm a track.
 
-Enable Google in Firebase Authentication and add the deployment hostname to Firebase's Authorized domains. For HTTPS deployments, add `https://<hostname>/__/auth/handler` to the Google OAuth client's authorized redirect URIs. Next.js proxies Firebase's auth helper under `/__/auth/` so the sign-in redirect works with third-party storage blocked.
+The landing page’s **Select a track** link opens Google sign-in in a popup if you are signed out, then takes you to `/submit`. Direct visits to `/submit` can redirect automatically on HTTPS. On plain HTTP, such as `http://localhost:3000`, use the **Sign in with Google** button instead; this avoids redirects that can lose Firebase’s sign-in state in storage-partitioned browsers.
+
+Enable Google in Firebase Authentication and add the deployment hostname (and `localhost` for local testing) to Firebase's Authorized domains. For HTTPS deployments, add `https://<hostname>/__/auth/handler` to the Google OAuth client's authorized redirect URIs. Next.js proxies Firebase's auth helper under `/__/auth/` so HTTPS redirects don’t depend on cross-origin storage.
 
 Set `TRACK_SELECTION_API_URL` to the backend base URL before starting or building Next.js. The site proxies `/api/track-selection/*` to that URL. The proposed JSON contract:
 

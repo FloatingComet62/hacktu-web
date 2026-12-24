@@ -1,12 +1,12 @@
 "use client";
 
-import { getRedirectResult, signInWithRedirect, signOut, type User } from "firebase/auth";
+import { getRedirectResult, signInWithPopup, signInWithRedirect, signOut, type User } from "firebase/auth";
 import { ChevronDown, LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { SOCIALS, SPONSORED_TRACKS, TRACKS, type SponsorTrack, type Track } from "@/app/config";
 import TrackConfirmation from "@/components/TrackConfirmation";
-import { auth, googleProvider } from "@/lib/firebase";
+import { auth, googleProvider, usesSameOriginAuth } from "@/lib/firebase";
 import { loadSelectionTeam, lockTrack, type SelectionTeam } from "@/lib/track-selection";
 import { useAuthUser } from "@/lib/useAuthUser";
 
@@ -25,20 +25,22 @@ function startGoogleRedirect() {
 export default function TrackSelection() {
   const user = useAuthUser();
   const router = useRouter();
-  const [authError, setAuthError] = useState(false);
+  const [redirectFailed, setRedirectFailed] = useState(false);
+  const [signingIn, setSigningIn] = useState(false);
+  const [signInFailed, setSignInFailed] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [logoutError, setLogoutError] = useState(false);
 
   useEffect(() => {
-    if (user === undefined || loggingOut) return;
-    if (user) {
-      sessionStorage.removeItem(redirectKey);
-      return;
-    }
+    if (user === undefined || loggingOut || !usesSameOriginAuth()) return;
 
     let active = true;
     async function resumeSignIn() {
       try {
+        if (user) {
+          sessionStorage.removeItem(redirectKey);
+          return;
+        }
         const result = await getRedirectResult(auth);
         if (!active || result) return;
         if (!sessionStorage.getItem(redirectKey)) {
@@ -46,9 +48,9 @@ export default function TrackSelection() {
           return;
         }
       } catch {
-        // Offer a manual retry instead of starting another automatic redirect.
+        // A failed redirect can be retried with a popup instead.
       }
-      if (active) setAuthError(true);
+      if (active && !user) setRedirectFailed(true);
     }
     void resumeSignIn();
     return () => { active = false; };
@@ -66,12 +68,15 @@ export default function TrackSelection() {
     }
   }
 
-  async function retrySignIn() {
-    setAuthError(false);
+  async function signIn() {
+    setSigningIn(true);
+    setSignInFailed(false);
     try {
-      await startGoogleRedirect();
+      await signInWithPopup(auth, googleProvider);
     } catch {
-      setAuthError(true);
+      setSignInFailed(true);
+    } finally {
+      setSigningIn(false);
     }
   }
 
@@ -95,10 +100,13 @@ export default function TrackSelection() {
       {logoutError && <p role="alert">Couldn’t sign out. Please try again.</p>}
       {loggingOut ? <p role="status">Signing out…</p> : user ? (
         <TeamSelection key={user.uid} user={user} />
-      ) : authError ? (
+      ) : user === null && (redirectFailed || !usesSameOriginAuth()) ? (
         <div className="track-panel">
-          <p role="alert">Google sign-in didn’t finish. Sign in with the account you used on Devfolio.</p>
-          <button className="arcade-button" type="button" onClick={retrySignIn}>Sign in with Google</button>
+          <p>Sign in with the Google account you used on Devfolio.</p>
+          {signInFailed && <p role="alert">Google sign-in didn’t finish. Try again and allow pop-ups if prompted.</p>}
+          <button className="arcade-button" type="button" onClick={signIn} disabled={signingIn}>
+            {signingIn ? "Signing in…" : "Sign in with Google"}
+          </button>
         </div>
       ) : <p role="status">{user === undefined ? "Checking sign-in…" : "Redirecting to Google…"}</p>}
     </>

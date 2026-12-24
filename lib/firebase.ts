@@ -2,9 +2,13 @@ import { getApp, getApps, initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
 import { firebaseProjectConfig } from "./firebase-project";
 
+export function usesSameOriginAuth() {
+  return typeof window !== "undefined" && window.location.protocol === "https:";
+}
+
 const firebaseConfig = {
   ...firebaseProjectConfig,
-  authDomain: typeof window !== "undefined" && window.location.protocol === "https:"
+  authDomain: usesSameOriginAuth()
     ? window.location.host
     : `${firebaseProjectConfig.projectId}.firebaseapp.com`,
 };
