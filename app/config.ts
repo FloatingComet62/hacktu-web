@@ -63,7 +63,7 @@ export const PRIZES_NOTE = "There will be 1 Howa Prize Winner. The Howa Prize Wi
 export const PPI_NOTE = "Howa Co., Ltd. is offering PPI Opportunity to the participants";
 export const TIMELINE = [
   q("Track Release", "Get ready to innovate! We've revealed the hackathon tracks, each designed to spark creativity and tackle real-world challenges. Gear up to choose your path and make a difference!", "2026-12-17"),
-  q("Idea Submission", "Submit your innovative ideas, as we have limited seats! We're reviewing submissions as they come in, and you'll be notified about your selection status through mail. Don't miss your chance to join HackTU!", "2026-12-25", REGISTERATION_DEADLINE_INCLUSIVE_DAY),
+  q("Idea Submission", "Submit your innovative ideas, as we have limited seats! We're reviewing submissions as they come in, and you'll be notified about your selection status through mail. Don't miss your chance to join HackTU!", "2026-12-27", REGISTERATION_DEADLINE_INCLUSIVE_DAY),
   q("Hackathon", "The hackathon begins at 11:00 A.M. Teams must be present at the venue to participate in the hackathon. We look forward to welcoming you at Thapar Institute of Engineering and Technology, Patiala", HACKATHON_DATE_NO_TIME, HACKATHON_END_DATE),
 ] as TimelineItem[];
 export const FAQ = [
