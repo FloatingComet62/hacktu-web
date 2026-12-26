@@ -27,9 +27,9 @@ export default function Tracks() {
           {SPONSORED_TRACKS.map((track) => (
             <article className="track-card sponsored-track-card" key={track.name}>
               <h3>
-                <span>{track.name}</span>
-                <span className="sponsor-tag">{track.sponsor}</span>
-                <span className="sponsor-tag">PPI Opportunity</span>
+                <span className="sponsored-track-title">{track.name}</span>
+                <span className="sponsor-tag sponsor-tag--sponsor">{track.sponsor}</span>
+                <span className="sponsor-tag sponsor-tag--ppi">PPI Opportunity</span>
               </h3>
               <p>{track.description}</p>
               {track.attachments.length > 0 && (

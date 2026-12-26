@@ -968,6 +968,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
     border-bottom: 2px solid var(--ink);
     padding: .7rem 1rem;
     font: 700 1.05rem/1.3 var(--display-font);
@@ -997,10 +999,8 @@
 }
 
 .sponsor-tag {
-    margin-left: auto;
     display: inline-flex;
     align-items: center;
-    margin-left: .5rem;
     border: 2px solid var(--ink);
     padding: .45rem .75rem;
     background: var(--cream);
@@ -1009,6 +1009,20 @@
     font: 700 .72rem/1.2 var(--display-font);
     vertical-align: middle;
     white-space: nowrap;
+    text-align: center;
+}
+
+.sponsored-track-title {
+    flex: 1 1 12rem;
+    min-width: 0;
+}
+
+.sponsor-tag--sponsor {
+    margin-left: auto;
+}
+
+.sponsor-tag--ppi {
+    flex: 0 0 auto;
 }
 
 .sponsored-track-grid {
