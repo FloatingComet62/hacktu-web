@@ -8,6 +8,10 @@ export default function Footer() {
           <div>
             <h2>HackTU {HACKATHON_VERSION}.0</h2>
             <a href={FOOTER_LINKS.about}>Creative Computing Society</a>
+            <address className="footer-contact">
+              <strong>Contact us at: <a href="tel:+917388878724">+91 7388878724</a>, <a href="tel:+917821800212">+91 7821800212</a></strong>
+              <strong><a href={SOCIALS.mail}>ccs@thapar.edu</a></strong>
+            </address>
           </div>
           <nav aria-label="Contact and social media">
             <a href={SOCIALS.mail}>Email</a>

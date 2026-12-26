@@ -1,7 +1,7 @@
 import type { InfoDocumentContent } from "@/components/InfoDocument";
 
 // Source text follows Howa_Glove_Interlock_EN.docx.html in document order.
-const GDRI_INFO: InfoDocumentContent = {
+const HOWA2_INFO: InfoDocumentContent = {
   eyebrow: "by HOWA Co., Ltd.",
   title: "Development of a Glove Detection and Rotation Interlock System for Machine Tools",
   summary: "",
@@ -60,4 +60,5 @@ const GDRI_INFO: InfoDocumentContent = {
   ],
 };
 
-export default GDRI_INFO;
+export default HOWA2_INFO;
+

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import GoogleSignInButton from "@/components/GoogleSignInButton";
+// import GoogleSignInButton from "@/components/GoogleSignInButton";
 import { YEAR } from "../app/config";
 
 export default function Navbar({ items }: {
@@ -29,7 +29,7 @@ export default function Navbar({ items }: {
           <Link className="arcade-button arcade-button--small" href="/#registration">
             Registration <span aria-hidden="true">↓</span>
           </Link>
-          <GoogleSignInButton />
+          {/* <GoogleSignInButton /> */}
         </div>
         <Image
           className="site-mlh-badge"

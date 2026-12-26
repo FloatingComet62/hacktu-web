@@ -1433,6 +1433,13 @@
     letter-spacing: -.055em;
 }
 
+.footer-contact {
+    display: grid;
+    gap: .2rem;
+    margin-top: .8rem;
+    font-style: normal;
+}
+
 .site-footer nav {
     display: flex;
     flex-wrap: wrap;

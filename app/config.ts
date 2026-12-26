@@ -17,7 +17,6 @@ export const VENUE_CITY = "Patiala";
 export const VENUE_REGION = "Punjab";
 export const TEAM_SIZE = "3-5";
 export const SITE_DESCRIPTION = `HackTU ${HACKATHON_VERSION}.0 is an MLH Official in-person hackathon on ${HACKATHON_DATE_FMT} ${YEAR} at ${VENUE_NAME}, ${VENUE_CITY}, organized by ${ORGANIZER_NAME}. Teams of ${TEAM_SIZE} students compete for cash prizes across six tracks.`;
-export const CONTACT_DETAILS = "+91 7388878724 +91 7821800212 ccs@thapar.edu";
 export const NAVBAR = [
   n("About", "#aboutus"),
   n("Prizes", "#prizes"),
@@ -38,14 +37,14 @@ export const SPONSORED_TRACKS = [
   st("manufacturing-progress", "Reliable Manufacturing Progress Tracking", "Develop a reliable and cost-effective system to capture and monitor manufacturing milestone completion in custom press die production. The solution should prevent missed entries, reduce manual reporting, minimize employee workload and improve manufacturing progress visibility.",
     "Howa Co., Ltd.",
     [
-      { link: "/rmpt", label: "More Info" }
+      { link: "/howa1", label: "More Info" }
     ]
   ),
 
   st("glove-detection", "Glove Detection and Rotation Interlock System", "Develop an intelligent safety system that detects individuals wearing work gloves within hazardous machine zones and prevents unsafe spindle rotation. The solution should ensure reliable detection, fail-safe operation and compatibility with existing industrial machinery to enhance workplace safety.",
     "Howa Co., Ltd.",
     [
-      { link: "/gdri", label: "More Info" }
+      { link: "/howa2", label: "More Info" }
     ]
   ),
 ];
@@ -78,8 +77,7 @@ export const FAQ = [
   f("I've already applied but my application status is still pending", "Be patient, we've got so many registrations, we are still in the process of accepting teams, just hold on for some time."),
   f("Can I use a project that was previously built for a hackathon?", "No, you cannot use a project that was previously built. All hackathon projects must be created from scratch during the event's timeline to ensure fairness and creativity. Additionally, all participants must comply with the MLH Code of Conduct to maintain a positive and inclusive environment."),
   f("What if I feel sleepy during the Hackathon?", "We will try our best to have engaging activities at every hour but just incase you lose it all, we'll have you covered with special resting zones. Otherwise feel free to have a quick nap at your desk"),
-  f("I got selected!, what do I have to bring?", "Check-in timing is strictly 9:30 AM to 10:45 AM. Bring your valid ID cards (e.g. Aadhar Card, College ID card), it is essential for entering the venue"),
-  f("Curious about something else?", `Contact us at: ${CONTACT_DETAILS}`)
+  f("I got selected!, what do I have to bring?", "Check-in timing is strictly 9:30 AM to 10:45 AM. Bring your valid ID cards (e.g. Aadhar Card, College ID card), it is essential for entering the venue")
 ] as { question: string, answer: string }[]
 export const FOOTER_LINKS = {
   about: "https://www.ccstiet.com/",

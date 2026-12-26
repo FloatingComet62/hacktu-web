@@ -1,7 +1,7 @@
 import type { InfoDocumentContent } from "@/components/InfoDocument";
 
 // Source text follows Howa_Problem_Statement_EN.docx.html in document order.
-const RMPT_INFO: InfoDocumentContent = {
+const HOWA1_INFO: InfoDocumentContent = {
   eyebrow: "by HOWA Co., Ltd.",
   title: "Theme: Reliable collection of manufacturing progress information",
   summary: "",
@@ -80,4 +80,4 @@ const RMPT_INFO: InfoDocumentContent = {
   ],
 };
 
-export default RMPT_INFO;
+export default HOWA1_INFO;
